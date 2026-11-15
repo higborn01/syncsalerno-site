@@ -187,7 +187,7 @@ let scanFound = [];                               // what Gemini found in the la
 
 async function startScan(files) {                 // photo(s) picked: send them to Gemini one at a time
   let scanPhoto;                                  // the scan function from scan.js
-  try { ({ scanPhoto } = await import("./scan.js?v=14")); }  // load the scan code only when first used (keeps start-up fast)
+  try { ({ scanPhoto } = await import("./scan.js?v=15")); }  // load the scan code only when first used (keeps start-up fast)
   catch (e) { alert(e.message); return; }         // couldn't load it (offline?)
   const merged = new Map();                       // lower-case name -> item, so an item in two photos shows once
   const failed = [];                              // notes on photos that couldn't be scanned

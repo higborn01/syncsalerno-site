@@ -66,6 +66,12 @@ function prompt(existingNames) {                          // the instructions se
   ].join("\n");
 }
 
+function count(raw) {                                     // Gemini's count -> a safe number (same rules as the desktop app)
+  if (raw == null || raw === "") return 1;                // missing or blank -> 1 (== null catches both null and undefined)
+  const n = Number(raw);                                  // 3 -> 3, '2' -> 2, 0 -> 0
+  return Number.isFinite(n) ? Math.max(0, n) : 1;         // not a real number (e.g. 'a few') -> 1; never negative; a real 0 stays 0
+}
+
 export async function scanPhoto(file, config, existingNames, categories) {  // the one function app.js calls
   const data = await shrink(file);                        // small JPEG
   const parts = [prompt(existingNames), { inlineData: { data, mimeType: "image/jpeg" } }];  // instructions + photo
@@ -93,7 +99,7 @@ export async function scanPhoto(file, config, existingNames, categories) {  // t
   return items.map((it) => ({                             // tidy each item
     name: String(it.name || "").trim(),                   // trimmed name
     category: categories.includes(it.category) ? it.category : "Other",  // unknown shelf -> Other
-    qty: Math.max(0, Number(it.qty) || 1),                // a number, never negative (missing -> 1)
+    qty: count(it.qty),                                   // how many (missing -> 1; a real 0 stays 0)
     unit: String(it.unit || "").trim(),                   // package word
   })).filter((it) => it.name);                            // drop blanks
 }
