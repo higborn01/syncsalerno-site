@@ -183,15 +183,39 @@ async function saveSheet() {                      // 'Save' / 'Add it'
 }
 
 // ================================================================ photo scan (Gemini via Firebase AI Logic, free tier)
-let scanFound = [];                               // what Gemini found in the last photo
+let scanFound = [];                               // what Gemini found in the last photo(s)
 
-async function startScan(file) {                  // a photo was picked: send it to Gemini
-  toast("📷 Looking at your photo…");             // let you know it's working (takes a few seconds)
-  try {
-    const { scanPhoto } = await import("./scan.js?v=13");  // load the scan code only when first used (keeps start-up fast)
-    scanFound = await scanPhoto(file, firebaseConfig, data.items.map((i) => i.name), CATEGORIES);  // ask Gemini
-  } catch (e) { alert(e.message); return; }       // plain-words error from scan.js
-  if (!scanFound.length) { alert("Gemini didn't spot any food in that photo."); return; }
+async function startScan(files) {                 // photo(s) picked: send them to Gemini one at a time
+  let scanPhoto;                                  // the scan function from scan.js
+  try { ({ scanPhoto } = await import("./scan.js?v=14")); }  // load the scan code only when first used (keeps start-up fast)
+  catch (e) { alert(e.message); return; }         // couldn't load it (offline?)
+  const merged = new Map();                       // lower-case name -> item, so an item in two photos shows once
+  const failed = [];                              // notes on photos that couldn't be scanned
+  let firstError = null;                          // the first problem seen
+  for (let n = 0; n < files.length; n++) {        // one photo at a time (keeps within Gemini's free limit); n = 0, 1, 2...
+    toast(files.length === 1 ? "📷 Looking at your photo…" : `📷 Looking at photo ${n + 1} of ${files.length}…`);  // let you know it's working
+    let found;                                    // items found in this photo
+    try {
+      found = await scanPhoto(files[n], firebaseConfig, data.items.map((i) => i.name), CATEGORIES);  // ask Gemini
+    } catch (e) {                                 // this photo went wrong (odd file, Gemini busy, free limit...)
+      if (!firstError) firstError = e;            // remember the first problem
+      failed.push(`Photo ${n + 1}: ${e.message}`);  // note it (plain-words error from scan.js)
+      if (e.stop) {                               // scan switched off or free limit hit: the photos still to go would fail too...
+        for (let m = n + 1; m < files.length; m++) failed.push(`Photo ${m + 1}: not scanned`);
+        break;                                    // ...so stop asking
+      }
+      continue;                                   // otherwise carry on with the next photo
+    }
+    for (const it of found) {                     // add this photo's items to the combined list
+      const old = merged.get(it.name.toLowerCase());  // already seen in an earlier photo?
+      if (!old) merged.set(it.name.toLowerCase(), it);  // first sighting
+      else if (it.qty > old.qty) Object.assign(old, { qty: it.qty, unit: it.unit || old.unit });  // photos may overlap, so keep the bigger count (not the sum), with its unit
+    }
+  }
+  scanFound = [...merged.values()];               // the combined list
+  if (!scanFound.length && firstError) { alert(firstError.message); return; }  // nothing worked: show the problem, same as one failed photo
+  if (failed.length) alert("These photos couldn't be scanned:\n" + failed.join("\n") + "\n\nShowing what Gemini found in the others.");
+  if (!scanFound.length) { alert(`Gemini didn't spot any food in ${files.length === 1 ? "that photo" : "those photos"}.`); return; }
   fillScanSheet();                                // show the list to check
   $("#scan-sheet").showModal();
 }
@@ -205,6 +229,7 @@ function fillScanSheet() {                        // build the "check before sav
     <p class="muted">Untick anything wrong and fix names or amounts, then Save.</p>
     <div class="field"><span>New items go in</span><select name="location">${opt(LOCATIONS, unitFilter !== "All" ? unitFilter : "Pantry")}</select></div>
     <div class="field"><span>Items I already have</span><select name="mode">
+      <option value="skip">Skip them (keep my amounts)</option><!-- listed first, so it's the default -->
       <option value="set">Set amount to what's in the photo</option>
       <option value="add">Add to amount (just bought)</option></select></div>
     ${scanFound.map((it, n) => {                   // one row per item found
@@ -237,21 +262,29 @@ async function saveScan() {                       // 'Save' on the scan sheet
     if (f["qty" + n].trim() === "" || Number.isNaN(qty)) { $("#scan-error").textContent = `Qty for "${name}" must be a number.`; return; }
     rows.push({ name, qty, unit: f["unit" + n].trim(), category: f["cat" + n] });
   }
-  let added = 0, updated = 0;                     // counts for the message at the end
+  let added = 0, updated = 0, skipped = 0;        // counts for the message at the end
+  const justAdded = new Set();                    // lower-case names this Save added (a 2nd row with that name isn't 'already had')
   for (const r of rows) {
     const have = byName.get(r.name.toLowerCase()); // already in the pantry?
+    if (justAdded.has(r.name.toLowerCase())) {    // a 2nd row for an item added a moment ago (e.g. you renamed a row to match)
+      have.qty += r.qty;                          // add the two amounts together...
+      await changeItem(have.id, { qty: have.qty }); // ...and save that (still counts as one new item)
+      continue;
+    }
+    if (have && f.mode === "skip") { skipped++; continue; }  // you chose to leave items you already have alone
     if (have) {                                   // yes: change its amount
       await changeItem(have.id, { qty: f.mode === "set" ? r.qty : (have.qty || 0) + r.qty });  // set, or add on top
       updated++;
     } else {                                      // no: add it
       const fields = { ...r, min_qty: 0, location: f.location, notes: "added from photo scan", updated: today() };
       const id = await store.addItem(fields);     // save it (addItem hands back the new id)
-      byName.set(r.name.toLowerCase(), { ...fields, id });  // so a duplicate row further down updates it instead of adding a second copy
+      byName.set(r.name.toLowerCase(), { ...fields, id });  // so a duplicate row further down adds to it instead of making a second copy
+      justAdded.add(r.name.toLowerCase());        // remember it was added by this Save
       added++;
     }
   }
   $("#scan-sheet").close();
-  toast(`Added ${added} new, updated ${updated}!`);
+  toast(`Added ${added} new, updated ${updated}, skipped ${skipped}!`);
 }
 
 // ================================================================ shopping list
@@ -468,9 +501,9 @@ function wireUpEvents() {
   });
   $("#sheet").addEventListener("close", () => { editingId = null; });
 
-  $("#scan-file").addEventListener("change", (e) => {           // a photo was picked (or taken)
-    const file = e.target.files[0]; e.target.value = "";        // grab it, then clear so the same photo can be picked again
-    if (file) startScan(file);
+  $("#scan-file").addEventListener("change", (e) => {           // photo(s) picked (or taken)
+    const files = [...e.target.files]; e.target.value = "";     // copy the list first (clearing empties it), then clear so the same photos can be picked again
+    if (files.length) startScan(files);
   });
   $("#scan-form").addEventListener("submit", (e) => { e.preventDefault(); saveScan(); });  // Save
   $("#scan-form").addEventListener("click", (e) => {            // ✕ / Cancel

@@ -79,13 +79,14 @@ export async function scanPhoto(file, config, existingNames, categories) {  // t
       console.error(name, e);                             // full details in the browser console
       lastMsg = String(e.message || e);
       if (/api-not-enabled/i.test(lastMsg))               // AI Logic not switched on: no point trying other models
-        throw new Error("Photo scan isn't switched on yet: Firebase console → AI Logic → Get started → Gemini Developer API.");
+        throw Object.assign(new Error("Photo scan isn't switched on yet: Firebase console → AI Logic → Get started → Gemini Developer API."), { stop: true });  // stop = other photos would fail too
       const tryNext = /high demand|overloaded|UNAVAILABLE|\b50[03]\b|timeout|timed out|abort|no longer available|not found|\b404\b|429|quota|RESOURCE_EXHAUSTED/i;
       if (!tryNext.test(lastMsg)) throw new Error("Couldn't scan the photo: " + lastMsg.slice(0, 160));  // a different problem: stop here
     }                                                     // busy / retired / over its limit: loop on to the next model
   }
   if (!result) {                                          // every model was busy or over its limit
-    if (/429|quota|RESOURCE_EXHAUSTED/i.test(lastMsg)) throw new Error("Gemini's free limit was reached - wait a minute and try again.");
+    if (/429|quota|RESOURCE_EXHAUSTED/i.test(lastMsg))    // over the free limit: other photos would fail too, so stop = true
+      throw Object.assign(new Error("Gemini's free limit was reached - wait a minute and try again."), { stop: true });
     throw new Error("Gemini is busy right now - try again in a few minutes.");  // Google's servers are swamped (not your fault)
   }
   const items = JSON.parse(result.response.text());       // the JSON list
