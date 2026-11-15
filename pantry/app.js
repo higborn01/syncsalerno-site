@@ -38,6 +38,11 @@ function toast(msg) {                             // show a little message for 2
   clearTimeout(toast.timer); toast.timer = setTimeout(() => t.classList.remove("show"), 2500);
 }
 
+function busy(msg) {                              // show the "working on it" cover with msg; busy(false) hides it
+  $("#busy-text").textContent = msg || "";        // the words under the spinning ring
+  $("#busy").hidden = !msg;                       // no message = hide the cover
+}
+
 // ================================================================ start-up
 async function start() {
   wireUpEvents();                                 // buttons, tabs, search...
@@ -186,14 +191,15 @@ async function saveSheet() {                      // 'Save' / 'Add it'
 let scanFound = [];                               // what Gemini found in the last photo(s)
 
 async function startScan(files) {                 // photo(s) picked: send them to Gemini one at a time
+  busy("📷 Getting ready…");                      // put up the "working on it" cover straight away
   let scanPhoto;                                  // the scan function from scan.js
   try { ({ scanPhoto } = await import("./scan.js?v=15")); }  // load the scan code only when first used (keeps start-up fast)
-  catch (e) { alert(e.message); return; }         // couldn't load it (offline?)
+  catch (e) { busy(false); alert(e.message); return; }  // couldn't load it (offline?): take the cover down, then say why
   const merged = new Map();                       // lower-case name -> item, so an item in two photos shows once
   const failed = [];                              // notes on photos that couldn't be scanned
   let firstError = null;                          // the first problem seen
   for (let n = 0; n < files.length; n++) {        // one photo at a time (keeps within Gemini's free limit); n = 0, 1, 2...
-    toast(files.length === 1 ? "📷 Looking at your photo…" : `📷 Looking at photo ${n + 1} of ${files.length}…`);  // let you know it's working
+    busy(files.length === 1 ? "📷 Looking at your photo…" : `📷 Looking at photo ${n + 1} of ${files.length}…`);  // update the cover: which photo it's on
     let found;                                    // items found in this photo
     try {
       found = await scanPhoto(files[n], firebaseConfig, data.items.map((i) => i.name), CATEGORIES);  // ask Gemini
@@ -212,6 +218,7 @@ async function startScan(files) {                 // photo(s) picked: send them 
       else if (it.qty > old.qty) Object.assign(old, { qty: it.qty, unit: it.unit || old.unit });  // photos may overlap, so keep the bigger count (not the sum), with its unit
     }
   }
+  busy(false);                                    // done looking: take the cover down (before any messages or the list)
   scanFound = [...merged.values()];               // the combined list
   if (!scanFound.length && firstError) { alert(firstError.message); return; }  // nothing worked: show the problem, same as one failed photo
   if (failed.length) alert("These photos couldn't be scanned:\n" + failed.join("\n") + "\n\nShowing what Gemini found in the others.");
@@ -503,7 +510,7 @@ function wireUpEvents() {
 
   $("#scan-file").addEventListener("change", (e) => {           // photo(s) picked (or taken)
     const files = [...e.target.files]; e.target.value = "";     // copy the list first (clearing empties it), then clear so the same photos can be picked again
-    if (files.length) startScan(files);
+    if (files.length) startScan(files).finally(() => busy(false));  // finally = take the cover down even if something unexpected breaks
   });
   $("#scan-form").addEventListener("submit", (e) => { e.preventDefault(); saveScan(); });  // Save
   $("#scan-form").addEventListener("click", (e) => {            // ✕ / Cancel

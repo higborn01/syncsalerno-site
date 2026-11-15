@@ -312,6 +312,22 @@ select.filter { padding: 6px 12px; border: 2.5px solid var(--ink); border-radius
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+.busy {                                           /* "working on it" cover shown while Gemini looks at photos */
+  position: fixed; inset: 0; z-index: 60;         /* the whole screen, above everything (even the toast); also blocks taps */
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;  /* ring + words, centred */
+  background: rgba(5, 5, 5, .75); color: #fff; text-align: center; padding: 24px;  /* dims the app behind it */
+}
+.busy[hidden] { display: none; }                  /* 'hidden' must win over display:flex above */
+.busy p { font-size: 1.25rem; margin: 0; }        /* "Looking at photo 2 of 3…" */
+.busy small { opacity: .7; }                      /* the "can take a minute" note, a bit fainter */
+.spinner {                                        /* a grey ring with one red edge... */
+  width: 52px; height: 52px; border-radius: 50%;
+  border: 5px solid rgba(255, 255, 255, .25); border-top-color: var(--out);
+  animation: spin 1s linear infinite;             /* ...that keeps turning */
+}
+@keyframes spin { to { transform: rotate(360deg); } }  /* one full turn */
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 3s; } }  /* turn slowly if motion is turned down */
+
 /* ---------------------------------------------------------------- spiral notebook (tabs + pages) */
 :root {
   --paper: #efefef;                               /* pale grey grimoire page */
