@@ -160,3 +160,44 @@ export function rankDishes(dishes, items) {            // [{dish, have, total, p
   out.sort((a, b) => b.pct - a.pct || a.missing.length - b.missing.length || a.dish.name.localeCompare(b.dish.name));  // best %, fewest missing, A-Z
   return out;
 }
+
+// ---------------------------------------------------------------- recipes from outside (Gemini ideas, ...)
+// Safety net for a vegetarian kitchen: words that mean meat or fish. Gemini is told "vegetarian", but we double-check.
+const MEAT = new Set(`beef steak veal pork bacon ham prosciutto pancetta salami pepperoni chorizo sausage bratwurst
+  kielbasa hotdog brisket sirloin tenderloin ribeye pastrami jerky carnitas barbacoa chicken turkey duck goose quail
+  lamb mutton venison bison rabbit meat meatball meatloaf bone gelatin gelatine lard suet tallow schmaltz salmon tuna
+  cod tilapia halibut trout sardine anchovy mackerel herring shrimp prawn crab crabmeat lobster clam mussel oyster
+  scallop squid calamari octopus eel bonito katsuobushi dashi worcestershire caesar caviar roe surimi`.split(/\s+/));
+// a word just BEFORE a meat word that makes it a meat-free copy ('vegan sausage', 'plant-based chicken', 'no-chicken broth')
+const VEG_BEFORE = new Set(`vegan vegetarian veggie meatless plant based mock faux soy impossible beyond gardein
+  morningstar quorn tofurky no`.split(/\s+/));
+const NOT_MEAT_AFTER = { oyster: ["mushroom", "cracker"], duck: ["sauce", "egg"], quail: ["egg"], crab: ["apple"] };  // 'oyster mushrooms' are fine
+const LINK_WORDS = new Set(["and", "of", "the", "a"]);  // don't look back past these ('veggie AND chicken soup' has real chicken)
+
+export function meatIn(texts) {                        // the first text with meat or fish in it ('' if none); texts = ingredient names
+  for (const text of texts) {
+    for (const alt of String(text).toLowerCase().split(/\/|\bor\b/)) {  // 'soy sauce or fish sauce' -> check each choice
+      const w = words(alt);                            // its words, made singular
+      for (let i = 0; i < w.length; i++) {
+        if (!MEAT.has(w[i]) && !(w[i].endsWith("fish") && w[i] !== "goldfish")) continue;  // not meat ('catfish' is; Goldfish crackers aren't)
+        if ((NOT_MEAT_AFTER[w[i]] || []).includes(w[i + 1]) || ["less", "free"].includes(w[i + 1])) continue;  // 'duck sauce', 'meat-free'
+        let j = i - 1;                                 // look at the word before...
+        while (j >= 0 && SOFT.has(w[j]) && !LINK_WORDS.has(w[j])) j--;  // ...skipping describing words ('vegan GROUND beef')
+        if (j >= 0 && VEG_BEFORE.has(w[j])) continue;  // a meat-free copy
+        return String(text);                           // real meat or fish
+      }
+    }
+  }
+  return "";                                           // all clear
+}
+
+function keyOf(text) {                                 // 'GV Black Beans (can)' -> 'black bean' (same clean-up as pantry names get)
+  return words(text).filter((x) => !PACKAGING.has(x) && !BRANDS.has(x) && x.length > 1).join(" ");
+}
+
+export function ideaToDish(r) {                        // an outside recipe -> the same shape as your own dishes, so rankDishes scores it
+  const ings = r.ingredients || [];                    // [{item: 'black beans', amount: '1 can'}, ...]
+  return { ...r,                                       // keep name, category, minutes, steps...
+    shopping_list: ings.map((i) => `${i.amount} ${i.item}`.trim()).join(", "),  // '1 can black beans, 2 cups rice'
+    groups: ings.map((i) => i.item.split(/\/|\bor\b/i).map((alt) => [i.item, keyOf(alt)])) };  // each ingredient: its choices as [name, keyword]
+}

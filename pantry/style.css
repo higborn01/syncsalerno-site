@@ -272,6 +272,8 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2.5
 .meter i { display: block; height: 100%; background: var(--ink); }  /* black fill */
 .pct { width: 44px; text-align: right; font-size: 14px; flex: none; }
 .dish .more { padding: 8px 0 4px; font-size: 15px; }
+.dish .steps { margin: 6px 0 0; padding-left: 22px; }  /* a recipe idea's numbered steps */
+.dish .steps li { margin-bottom: 4px; }           /* a little space between steps */
 .leftover { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 2px dashed #e0e0e0; }
 .leftover { flex-wrap: wrap; }                   /* buttons drop below the name on narrow screens */
 .leftover .info { flex: 1 1 180px; }              /* name + age take the room; at least 180px before wrapping */

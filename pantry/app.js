@@ -2,7 +2,7 @@
 // ?v=13 on each file = version number; bump it (here + in index.html) after changing code, so phones don't keep an old copy
 import { firebaseConfig } from "./firebase-config.js?v=13";             // your Firebase settings (or null)
 import { LocalStore, FirebaseStore, loadFirebase } from "./data.js?v=13"; // where data is kept
-import { CATEGORIES, LOCATIONS, LEFTOVER_DAYS, statusOf, qtyLabel, today, daysSince, emojiFor, rankDishes } from "./logic.js?v=13";
+import { CATEGORIES, LOCATIONS, LEFTOVER_DAYS, statusOf, qtyLabel, today, daysSince, emojiFor, rankDishes, inStock, meatIn, ideaToDish } from "./logic.js?v=14";
 import { productId, howMany, cartUrl, searchUrl } from "./walmart.js?v=13";  // Walmart links (cart + search)
 
 const $ = (sel) => document.querySelector(sel);   // shortcut: find one element by CSS selector
@@ -38,8 +38,9 @@ function toast(msg) {                             // show a little message for 2
   clearTimeout(toast.timer); toast.timer = setTimeout(() => t.classList.remove("show"), 2500);
 }
 
-function busy(msg) {                              // show the "working on it" cover with msg; busy(false) hides it
+function busy(msg, note = "This can take up to a minute per photo.") {  // show the "working on it" cover with msg; busy(false) hides it
   $("#busy-text").textContent = msg || "";        // the words under the spinning ring
+  $("#busy small").textContent = note;            // the fainter note under them (photo wording unless told otherwise)
   $("#busy").hidden = !msg;                       // no message = hide the cover
 }
 
@@ -193,7 +194,7 @@ let scanFound = [];                               // what Gemini found in the la
 async function startScan(files) {                 // photo(s) picked: send them to Gemini one at a time
   busy("📷 Getting ready…");                      // put up the "working on it" cover straight away
   let scanPhoto;                                  // the scan function from scan.js
-  try { ({ scanPhoto } = await import("./scan.js?v=15")); }  // load the scan code only when first used (keeps start-up fast)
+  try { ({ scanPhoto } = await import("./scan.js?v=16")); }  // load the scan code only when first used (keeps start-up fast)
   catch (e) { busy(false); alert(e.message); return; }  // couldn't load it (offline?): take the cover down, then say why
   const merged = new Map();                       // lower-case name -> item, so an item in two photos shows once
   const failed = [];                              // notes on photos that couldn't be scanned
@@ -355,22 +356,58 @@ function saveTicks() { localStorage.setItem("pantry-ticked", JSON.stringify([...
 
 // ================================================================ what can I cook?
 let cookFilter = "All";
+let ideas = JSON.parse(localStorage.getItem("pantry-ideas") || "[]");  // Gemini's last recipe ideas (kept on this device)
+let ideaWish = "";                                // what's typed in the "in the mood for" box (kept when the page redraws)
+
+function dishHtml(r) {                            // one dish as a fold-out row: name, how-much-you-have bar, then the details
+  const d = r.dish;
+  return `<details class="dish"><summary><span class="dname">${esc(d.name)}</span>
+      <span class="meter"><i style="width:${r.pct}%;background:${r.pct === 100 ? "var(--ink)" : r.pct >= 70 ? "#8c8c8c" : "var(--out)"}"></i></span>
+      <span class="pct">${r.pct}%</span></summary>
+    <div class="more">${d.minutes ? `<p><b>Time:</b> about ${d.minutes} min</p>` : ""}
+      <p><b>Needs:</b> ${esc(d.shopping_list)}</p>
+      ${r.missing.length ? `<p><b>Missing:</b> ${esc(r.missing.join(", "))}</p>
+        <button class="btn small" data-missing="${esc(JSON.stringify(r.missing))}">Add missing to shopping list</button>` : "<p>✅ You have everything!</p>"}
+      ${d.steps?.length ? `<ol class="steps">${d.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>` : ""}
+    </div></details>`;                            // steps / time only exist on recipe ideas
+}
+
 function renderCook() {
   const dishes = data.dishes.filter((d) => cookFilter === "All" || d.category === cookFilter);
   const ranked = rankDishes(dishes, data.items);
   const cats = ["All", ...new Set(data.dishes.map((d) => d.category).filter(Boolean))];  // categories that exist
   $("#view-cook").innerHTML = `<div class="card">
+    <h2>✨ Recipe ideas</h2>
+    <p class="muted">Gemini writes vegetarian recipes for 2 around what's in stock (at most 3 things to buy).</p>
+    <form id="idea-form" class="add-row"><input id="idea-wish" placeholder="In the mood for… (optional)" value="${esc(ideaWish)}" autocomplete="off">
+      <button class="btn primary">Get ideas</button></form>
+    ${rankDishes(ideas, data.items).map(dishHtml).join("")}</div>
+  <div class="card">
     <div class="row"><h2 style="flex:1">🍳 What can I cook?</h2>
       <select class="filter" id="cook-filter">${cats.map((c) => `<option${c === cookFilter ? " selected" : ""}>${esc(c)}</option>`).join("")}</select></div>
     ${data.dishes.length ? `<p class="muted">Dishes ranked by how much you already have. Tap one for details.</p>` :
       `<p class="muted">No dishes yet. Import them from the desktop app (⋯ menu → Import).</p>`}
-    ${ranked.map((r) => `<details class="dish"><summary><span class="dname">${esc(r.dish.name)}</span>
-        <span class="meter"><i style="width:${r.pct}%;background:${r.pct === 100 ? "var(--ink)" : r.pct >= 70 ? "#8c8c8c" : "var(--out)"}"></i></span>
-        <span class="pct">${r.pct}%</span></summary>
-      <div class="more"><p><b>Needs:</b> ${esc(r.dish.shopping_list)}</p>
-        ${r.missing.length ? `<p><b>Missing:</b> ${esc(r.missing.join(", "))}</p>
-          <button class="btn small" data-missing="${esc(JSON.stringify(r.missing))}">Add missing to shopping list</button>` : "<p>✅ You have everything!</p>"}
-      </div></details>`).join("")}</div>`;
+    ${ranked.map(dishHtml).join("")}</div>`;
+}
+
+async function getIdeas() {                       // "Get ideas": ask Gemini for recipes built around what's in stock
+  const have = data.items.filter(inStock).map((i) => i.name);  // names of everything in stock
+  if (!have.length) { alert("Add some food first - Gemini plans recipes around what you have."); return; }
+  busy("✨ Asking Gemini for recipe ideas…", "This can take up to a minute.");  // the "working on it" cover
+  let found;                                      // Gemini's recipes
+  try {
+    const { suggestRecipes } = await import("./scan.js?v=16");  // load the Gemini code only when first used
+    found = await suggestRecipes(firebaseConfig, have, ideaWish.trim());  // [{name, category, minutes, ingredients, steps}]
+  } catch (e) { busy(false); alert(e.message); return; }  // offline, Gemini busy, free limit...: take the cover down, then say why
+  busy(false);                                    // done: take the cover down
+  const safe = found.filter((r) => !meatIn(r.ingredients.map((i) => i.item)));  // safety net: leave out any with meat or fish
+  if (!safe.length) { alert("Gemini didn't come up with any vegetarian recipes this time - try again."); return; }
+  ideas = safe.map(ideaToDish);                   // same shape as your own dishes, so they're scored the same way
+  localStorage.setItem("pantry-ideas", JSON.stringify(ideas));  // keep them on this device
+  renderCook();                                   // show them
+  const dropped = found.length - safe.length;     // how many were left out
+  const n = safe.length === 1 ? "1 new recipe idea" : `${safe.length} new recipe ideas`;  // '1 idea' / '3 ideas'
+  toast(dropped ? `${n} (left out ${dropped} with meat or fish)` : n);
 }
 
 // ================================================================ leftovers
@@ -539,6 +576,8 @@ function wireUpEvents() {
   });
 
   $("#view-cook").addEventListener("change", (e) => { if (e.target.id === "cook-filter") { cookFilter = e.target.value; renderCook(); } });
+  $("#view-cook").addEventListener("input", (e) => { if (e.target.id === "idea-wish") ideaWish = e.target.value; });  // remember the typing
+  $("#view-cook").addEventListener("submit", (e) => { if (e.target.id === "idea-form") { e.preventDefault(); getIdeas(); } });  // Get ideas button (or Enter)
   $("#view-cook").addEventListener("click", async (e) => {      // add missing ingredients
     const b = e.target.closest("[data-missing]"); if (!b) return;
     e.preventDefault();
