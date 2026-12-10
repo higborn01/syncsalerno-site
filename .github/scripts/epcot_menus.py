@@ -29,9 +29,17 @@ MIN_BOOTHS, MIN_ITEMS = 8, 50
 TYPICAL_END = {"arts": "02-23", "flower-garden": "06-01", "food-wine": "11-21", "holidays": "12-30"}  # used only when a post gives no end date
 
 def get_json(url):
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
-    with urllib.request.urlopen(req, timeout=40) as r:
-        return json.load(r)
+    """Polite fetch: a short pause before each request, and a longer wait and retry if the site says slow down."""
+    import time, urllib.error
+    for wait in (3, 30, 90, 180):
+        time.sleep(wait if wait > 3 else 3)
+        req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=40) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or wait == 180: raise
+            print(f"site asked to slow down, waiting before retry: {url[:80]}")
 
 def find_posts(year):
     q = urllib.parse.urlencode({"search": f"full menus {year} EPCOT International", "per_page": 30,

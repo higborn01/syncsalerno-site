@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Epcot Festival Eats</title>
+<title>Disney Park Eats</title>
 <meta name="theme-color" content="#0f2a1d">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -59,8 +59,14 @@ footer button{margin-top:10px;background:none;border:1px solid var(--line);color
 </head>
 <body>
 <header>
-  <h1 id="title">Epcot Festival Eats</h1>
+  <h1 id="title">Disney Park Eats</h1>
   <div class="sub" id="sub">Loading menus…</div>
+  <div class="row" id="parks">
+    <button class="chip" data-p="epcot">Epcot</button>
+    <button class="chip" data-p="mk">Magic Kingdom</button>
+    <button class="chip" data-p="hs">Hollywood Studios</button>
+    <button class="chip" data-p="ak">Animal Kingdom</button>
+  </div>
   <select id="pick" hidden aria-label="Festival"></select>
   <div class="bar"><i id="bar"></i></div>
   <div class="prog" id="prog"></div>
@@ -110,7 +116,7 @@ function keep(it,booth,q){
 }
 function render(){
   const q=$("q").value.trim().toLowerCase(); let html="", shown=0;
-  if(F&&today()>F.end)html+=`<div class="note">This festival ended ${nice(F.end)}. The next festival's menus show up here once they're posted.</div>`;
+  if(F&&today()>F.end)html+=F.kind==="seasonal"?`<div class="note">These treats ended ${nice(F.end)}. The park's next seasonal list shows up here once Disney posts it.</div>`:`<div class="note">This festival ended ${nice(F.end)}. The next festival's menus show up here once they're posted.</div>`;
   else if(F&&today()<F.start)html+=`<div class="note">Starts ${nice(F.start)}. Menus can still change before then.</div>`;
   for(const a of AREAS){
     let ah="";
@@ -135,9 +141,9 @@ function render(){
 function show(fest,data,checked){
   F=data;AREAS=data.areas;KEY=data.key||("epcotEats"+data.id);
   st=JSON.parse(localStorage.getItem(KEY)||'{"done":{},"must":{},"closed":{}}');
-  $("title").textContent=(data.emoji||"🎡")+" Epcot "+data.name.replace(/^Festival of the /,"").replace(/ Festival$/,"").replace(/^Holidays$/,"Holiday")+" Eats";
+  $("title").textContent=data.title?(data.emoji||"✨")+" "+data.title:(data.emoji||"🎡")+" Epcot "+data.name.replace(/^Festival of the /,"").replace(/ Festival$/,"").replace(/^Holidays$/,"Holiday")+" Eats";
   $("sub").textContent=`${data.name} · ${nice(data.start)} – ${nice(data.end)}, ${data.end.slice(0,4)}`;
-  $("srcnote").textContent=`Menus: ${data.source}.${checked?" Checked for new menus "+nice(checked)+".":""} Prices can change in the park.`;
+  $("srcnote").textContent=`Menus: ${data.source}.${checked?" Checked for new menus "+nice(checked)+".":""} ${data.kind==="seasonal"?" Disney's list has no prices.":" Prices can change in the park."}`;
   $("vegnote").textContent=data.vegNote?data.vegNote.replace(/^Vegan = [^.]*\.\s*/,""):"";
   document.title=$("title").textContent.slice(2).trim();
   render();
@@ -157,14 +163,21 @@ async function load(idOverride){
   try{index=await getJSON("festivals/index.json");localStorage.setItem("epcotEatsIndex",JSON.stringify(index))}
   catch(e){index=JSON.parse(localStorage.getItem("epcotEatsIndex")||"null")}
   if(!index||!index.festivals.length){$("sub").textContent="Couldn't load the menus. Check your connection and reopen.";return}
-  const list=index.festivals, fid=idOverride||choose(list), fest=list.find(f=>f.id===fid);
-  const pk=$("pick");
+  document.querySelectorAll("#parks .chip").forEach(x=>x.classList.toggle("on",x.dataset.p===PARK));
+  const list=index.festivals.filter(f=>(f.park||"epcot")===PARK), pk=$("pick");
+  if(!list.length){pk.hidden=true;F=null;AREAS=[];const nm=document.querySelector(`#parks [data-p="${PARK}"]`).textContent;
+    $("title").textContent=nm+" Eats";$("sub").textContent="No seasonal treats list for this park yet. It shows up here once Disney posts one.";
+    $("prog").textContent="";$("bar").style.width="0";$("list").innerHTML="";return}
+  const fid=idOverride||choose(list), fest=list.find(f=>f.id===fid);
+  pk.hidden=list.length<2;
   if(list.length>1){pk.hidden=false;pk.innerHTML=list.slice().reverse().map(f=>`<option value="${esc(f.id)}"${f.id===fid?" selected":""}>${esc(f.emoji+" "+f.year+" "+f.name)}</option>`).join("")}
   try{data=await getJSON("festivals/"+fest.file);localStorage.setItem("epcotEatsData:"+fid,JSON.stringify(data))}
   catch(e){data=JSON.parse(localStorage.getItem("epcotEatsData:"+fid)||"null")}
   if(!data){$("sub").textContent="Couldn't load the menus. Check your connection and reopen.";return}
   show(fest,data,index.checked);
 }
+let PARK=localStorage.getItem("disneyEatsPark")||"epcot";
+$("parks").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;PARK=c.dataset.p;localStorage.setItem("disneyEatsPark",PARK);load();scrollTo(0,0)});
 $("pick").onchange=e=>{sessionStorage.setItem("epcotEatsPick",e.target.value);load(e.target.value);scrollTo(0,0)};
 $("list").addEventListener("click",e=>{
   const li=e.target.closest("li");
