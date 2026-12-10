@@ -1,0 +1,6 @@
+{
+ "festivals": [
+  {"id": "2026-holidays", "name": "Festival of the Holidays", "year": 2026, "start": "2026-11-27", "end": "2026-12-30", "emoji": "🎄", "file": "2026-holidays.json"}
+ ],
+ "checked": "2026-12-10"
+}

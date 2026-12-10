@@ -1,0 +1,1329 @@
+{
+"id": "2026-holidays",
+"name": "Festival of the Holidays",
+"year": 2026,
+"start": "2026-11-27",
+"end": "2026-12-30",
+"emoji": "🎄",
+"key": "epcotHolidays2026",
+"locked": true,
+"source": "WDW News Today full menus (Nov 12, 2026), gaps from Disney Food Blog, checked by hand",
+"vegNote": "Vegan = marked plant-based in the published menus. Vegetarian = no meat or fish in the menu description (my reading, not Disney's label).",
+"areas": [
+{
+"area": "World Celebration",
+"booths": [
+{
+"name": "Experimental Prototype Cookies of Tomorrow",
+"where": "CommuniCore Hall",
+"items": [
+{
+"n": "Prototype Cookie",
+"p": 4.99,
+"t": "w",
+"new": 1,
+"veg": 1
+},
+{
+"n": "Salted Caramel Spaceship Earth Cookie",
+"p": 5.49,
+"t": "w",
+"veg": 1
+},
+{
+"n": "Ginger-Molasses Cookie",
+"p": 3.79,
+"t": "w",
+"veg": 1
+},
+{
+"n": "Jelly Doughnut Milkshake",
+"p": 5.79,
+"t": "w",
+"new": 1,
+"veg": 1
+},
+{
+"n": "Hot Cocoa (Joffrey's)",
+"p": 4.19,
+"t": "d",
+"veg": 1
+},
+{
+"n": "Hot Cocoa with whipped cream vodka",
+"p": 12.25,
+"t": "a",
+"veg": 1
+},
+{
+"n": "Keel Farms Gingerbread Hard Cider",
+"p": 13.25,
+"t": "a",
+"new": 1,
+"veg": 1
+},
+{
+"n": "Intracoastal Blueberry Shortbread Cookie Blonde Stout",
+"p": 13.25,
+"t": "a",
+"new": 1,
+"veg": 1
+}
+]
+},
+{
+"name": "Season's Eatings",
+"where": "CommuniCore Plaza",
+"items": [
+{
+"n": "Reuben Croquettes",
+"p": 6.29,
+"t": "s"
+},
+{
+"n": "Holly Jolly Bánh Mì",
+"p": 6.29,
+"t": "s",
+"new": 1
+},
+{
+"n": "Cranberry-Almond Frangipane Bar",
+"p": 4.99,
+"t": "w",
+"new": 1,
+"veg": 1
+},
+{
+"n": "Keel Farms Pecan Pie Hard Cider",
+"p": "$6.25 / $9.75",
+"t": "a",
+"veg": 1
+},
+{
+"n": "Southern Tier Black Forest Cake Imperial Stout",
+"p": "$6.25 / $9.75",
+"t": "a",
+"new": 1,
+"veg": 1
+},
+{
+"n": "Great Lakes Christmas Ale",
+"p": "$6.25 / $9.75",
+"t": "a",
+"new": 1,
+"veg": 1
+},
+{
+"n": "Beverage Flight",
+"p": 12.75,
+"t": "a",
+"veg": 1
+}
+],
+"isNew": 1
+},
+{
+"name": "Connections Café",
+"where": "CommuniCore",
+"items": [
+{
+"n": "Wreath Matcha Mochi Doughnut",
+"p": 5.29,
+"t": "w",
+"new": 1,
+"veg": 1
+},
+{
+"n": "Cranberry-Oatmeal Cookie",
+"p": 4.79,
+"t": "w",
+"vegan": 1,
+"veg": 1
+}
+]
+},
+{
+"name": "Connections Eatery",
+"where": "CommuniCore",
+"items": [
+{
+"n": "Sausage Pizza",
+"p": 12.99,
+"t": "s",
+"new": 1
+},
+{
+"n": "Mistletoe Margarita",
+"p": 17,
+"t": "a",
+"new": 1,
+"veg": 1
+}
+]
+},
+{
+"name": "Holiday Hearth Desserts",
+"where": "The Odyssey",
+"items": [
+{
+"n": "Hot Chocolate Mousse Cup",
+"p": 5.79,
+"t": "w",
+"new": 1,
+"veg": 1
+},
+{
+"n": "Peppermint Bark",
+"p": 9.99,
+"t": "w",
+"new": 1,
+"veg": 1
+},
+{
+"n": "Milk Chocolate Minnie Bows & Mickey Nonpareils",
+"p": 7.29,
+"t": "w",
+"new": 1,
+"veg": 1
+},
+{
+"n": "Apple-Caramel Crumb Cake",
+"p": 5.19,
+"t": "w",
+"veg": 1
+},
+{
+"n": "Christmas Sugar Cookie",
+"p": 3.79,
+"t": "w",
+"veg": 1
+},
+{
+"n": "Frozen Caramel Hot Cocoa",
+"p": 5.59,
+"t": "d",
+"veg": 1
+},
+{
+"n": "Hot Cocoa (Joffrey's)",
+"p": 4.19,
+"t": "d",
+"veg": 1
+},
+{
+"n": "Hot Cocoa with Peppermint Schnapps",
+"p": 12.5,
+"t": "a",
+"veg": 1
+},
+{
+"n": "Central 28 No Snowsuit Required S'mores Brown Ale",
+"p": "$6.25 / $9.75",
+"t": "a",
+"new": 1,
+"veg": 1
+},
+{
+"n": "Crooked Can Christmas Cookie Ale",
+"p": "$6.25 / $9.75",
+"t": "a",
+"new": 1,
+"veg": 1
+},
+{
+"n": "Wicked Weed Jack Frost IPA",
+"p": "$6.25 / $9.75",
+"t": "a",
+"veg": 1
+},
+{
+"n": "Keel Farms Strawberry Snowflake Hard Cider",
+"p": "$6.25 / $9.75",
+"t": "a",
+"new": 1,
+"veg": 1
+},
+{
+"n": "Blake's Nocturna Hard Cider",
+"p": "$6.25 / $9.75",
+"t": "a",
+"new": 1,
+"veg": 1
+},
+{
+"n": "3 Daughters Jingle Juice Hard Cider",
+"p": "$6.25 / $9.75",
+"t": "a",
+"new": 1,
+"veg": 1
+},
+{
+"n": "Beer Flight",
+"p": "price varies",
+"t": "a",
+"veg": 1
+},
+{
+"n": "Hard Cider Flight",
+"p": 13.5,
+"t": "a",
+"veg": 1
+}
+]
+}
+]
+},
+{
+"area": "World Discovery & World Nature",
+"booths": [
+{
+"name": "Refreshment Station (Coca-Cola)",
+"where": "World Discovery",
+"items": [
+{
+"n": "Frozen Crafted Soda, Coca-Cola",
+"p": 6.99,
+"t": "d",
+"new": 1,
+"veg": 1
+},
+{
+"n": "Frozen Crafted Soda, Fanta Orange",
+"p": 6.99,
+"t": "d",
+"new": 1,
+"veg": 1
+}
+]
+},
+{
+"name": "Sunshine Seasons",
+"where": "The Land",
+"items": [
+{
+"n": "Mickey Caramel-Gingerbread Macaron",
+"p": 4.79,
+"t": "w",
+"new": 1,
+"veg": 1
+},
+{
+"n": "Snickerdoodle Milkshake",
+"p": 10.99,
+"t": "w",
+"new": 1,
+"veg": 1
+}
+]
+}
+]
+},
+{
+"area": "World Showcase (going around from Mexico)",
+"booths": [
+{
+"name": "Chestnuts & Good Cheer",
+"where": "near Disney Traders",
+"items": [
+{
+"n": "Fire-roasted Chestnuts",
+"p": 6.49,
+"t": "s",
+"vegan": 1,
+"veg": 1
+},
+{
+"n": "Cinnamon-glazed Pecans",
+"p": 5.99,
+"t": "w",
+"vegan": 1,
+"veg": 1
+},
+{
+"n": "Cinnamon-glazed Cashews",
+"p": 5.99,
+"t": "w",
+"vegan": 1,
+"veg": 1
+},
+{
+"n": "Eggnog (non-alcoholic)",
+"p": 4.19,
+"t": "d",
+"veg": 1
+},
+{
+"n": "Eggnog with liqueur",
+"p": 12.25,
+"t": "a",
+"veg": 1
+},
+{
+"n": "Ivanhoe Park Toasted Pecan Porter",
+"p": "$6.25 / $9.75",
+"t": "a",
+"new": 1,
+"veg": 1
+}
+]
+},
+{
+"name": "Las Posadas Holiday Kitchen",
+"where": "Mexico",
+"items": [
+{
+"n": "Taco Nochebuena",
+"p": 8.75,
+"t": "s",
+"new": 1
+},
+{
+"n": "Empanada de Carnitas",
+"p": 8.5,
+"t": "s",
+"new": 1
+},
+{
+"n": "Dulce de Leche-filled Churro",
+"p": 6.75,
+"t": "w",
+"veg": 1
+},
+{
+"n": "Holiday Cerveza",
+"p": "$7 / $13",
+"t": "a",
+"veg": 1
+},
+{
+"n": "Festive Margarita",
+"p": 13.5,
+"t": "a",
+"new": 1,
+"veg": 1
+},
+{
+"n": "Churro-Horchata Margarita",
+"p": 14,
+"t": "a",
+"new": 1,
+"veg": 1
+}
+]
+},
+{
+"name": "Norway Cart",
+"where": "Norway",
+"items": [
+{
+"n": "Salted Chai Bolle",
+"p": 5.49,
+"t": "w",
+"new": 1,
+"veg": 1
+}
+]
+},
+{
+"name": "Shanghai Holiday Kitchen",
+"where": "China",
+"items": [
+{
+"n": "Beef Noodle Soup Bowl",
+"p": 9.75,
+"t": "s"
+},
+{
+"n": "BBQ Char Siu Pork Fried Rice",
+"p": 9.5,
+"t": "s"
+},
+{
+"n": "Vegetable Spring Rolls",
+"p": 6.25,
+"t": "s",
+"veg": 1
+},
+{
+"n": "Taro Bubble Milk Tea",
+"p": 8.75,
+"t": "d",
+"new": 1,
+"veg": 1
+},
+{
+"n": "Crooked Can Oolong Tea White Ale",
+"p": "$6 / $10.75",
+"t": "a",
+"veg": 1
+},
+{
+"n": "Lychee Martini",
+"p": 14.5,
+"t": "a",
+"veg": 1
+},
+{
+"n": "Peach of Longevity",
+"p": 14.75,
+"t": "a",
+"veg": 1
+},
+{
+"n": "Phoenix Lantern",
+"p": 14.75,
+"t": "a",
+"veg": 1
+}
+]
+},
+{
+"name": "Refreshment Outpost (Coca-Cola)",
+"where": "Outpost",
+"items": [
+{
+"n": "Spiced Shrimp Stew",
+"p": 7.19,
+"t": "s"
+},
+{
+"n": "DOLE Whip Raspberry",
+"p": 6.29,
+"t": "w",
+"vegan": 1,
+"veg": 1
+},
+{
+"n": "Boyd & Blair Chai Tea Mule",
+"p": 12.5,
+"t": "a",
+"veg": 1
+},
+{
+"n": "Bold Rock Apple Crumble Hard Cider",
+"p": 13.25,
+"t": "a",
+"new": 1,
+"veg": 1
+},
+{
+"n": "SweetWater Festive Ale Winter Warmer",
+"p": 13.25,
+"t": "a",
+"new": 1,
+"veg": 1
+},
+{
+"n": "Sixpoint Dubai Chocolate Stout",
+"p": 13.25,
+"t": "a",
+"new": 1,
+"veg": 1
+}
+]
+},
+{
+"name": "Bavaria Holiday Kitchen",
+"where": "Germany",
+"items": [
+{
+"n": "Pork Schnitzel",
+"p": 6.99,
+"t": "s"
+},
+{
+"n": "Cheese Fondue",
+"p": 8.79,
+"t": "s",
+"veg": 1
+},
+{
+"n": "Hazelnut Linzer Cookie",
+"p": 3.99,
+"t": "w",
+"veg": 1
+},
+{
+"n": "Glühwein",
+"p": 9.75,
+"t": "a",
+"veg": 1
+},
+{
+"n": "Regional Riesling",
+"p": 9,
+"t": "a",
+"veg": 1
+},
+{
+"n": "Weihenstephaner Kristallweissbier",
+"p": "$6.25 / $9.75",
+"t": "a",
+"veg": 1
+},
+{
+"n": "Possmann Pure Hard Cider",
+"p": "$6.25 / $9.75",
+"t": "a",
+"veg": 1
+}
+]
+},
+{
+"name": "Sommerfest",
+"where": "Germany",
+"items": [
+{
+"n": "Christmas Market Bratwurst",
+"p": 14.99,
+"t": "s",
+"new": 1
+}
+]
+},
+{
+"name": "Tuscany Holiday Kitchen",
+"where": "Italy",
+"items": [
+{
+"n": "Carbonara",
+"p": 8.75,
+"t": "s",
+"new": 1
+},
+{
+"n": "Croquette di Patate",
+"p": 7.5,
+"t": "s",
+"new": 1,
+"veg": 1
+},
+{
+"n": "Biscotto all'Arancia e Pistacchio",
+"p": 5,
+"t": "w",
+"new": 1,
+"veg": 1
+},
+{
+"n": "Lambrusco Cloud",
+"p": 16,
+"t": "a",
+"new": 1,
+"veg": 1
+},
+{
+"n": "Italian White Sangria",
+"p": 14,
+"t": "a",
+"new": 1,
+"veg": 1
+},
+{
+"n": "Blood Orange Margarita",
+"p": 15,
+"t": "a",
+"veg": 1
+},
+{
+"n": "Prosecco",
+"p": 12,
+"t": "a",
+"veg": 1
+},
+{
+"n": "Saracco Moscato d'Asti",
+"p": 13,
+"t": "a",
+"new": 1,
+"veg": 1
+},
+{
+"n": "Villa Matilde Greco di Tufo",
+"p": 13,
+"t": "a",
+"new": 1,
+"veg": 1
+},
+{
+"n": "Villa Matilde Aglianico",
+"p": 12,
+"t": "a",
+"new": 1,
+"veg": 1
+},
+{
+"n": "Peroni Pilsner",
+"p": "$6.50 / $12",
+"t": "a",
+"veg": 1
+}
+]
+},
+{
+"name": "American Holiday Table",
+"where": "The American Adventure",
+"items": [
+{
+"n": "Carved Roasted Ham",
+"p": 7.29,
+"t": "s",
+"new": 1
+},
+{
+"n": "Slow-roasted Turkey",
+"p": 6.99,
+"t": "s"
+},
+{
+"n": "Chocolate Cookie",
+"p": 3.99,
+"t": "w",
+"veg": 1
+},
+{
+"n": "Crooked Can Snowball Protocol Stout",
+"p": "$6.25 / $9.75",
+"t": "a",
+"new": 1,
+"veg": 1
+},
+{
+"n": "Country Boy Mocha Latte Porter",
+"p": "$6.25 / $9.75",
+"t": "a",
+"new": 1,
+"veg": 1
+},
+{
+"n": "3 Daughters Eggnog White Porter",
+"p": "$6.25 / $9.75",
+"t": "a",
+"veg": 1
+},
+{
+"n": "Beer Flight",
+"p": 13.5,
+"t": "a",
+"veg": 1
+}
+]
+},
+{
+"name": "Funnel Cake",
+"where": "The American Adventure",
+"items": [
+{
+"n": "Hot Cocoa Funnel Cake",
+"p": 12.5,
+"t": "w",
+"new": 1
+}
+]
+},
+{
+"name": "Regal Eagle Smokehouse",
+"where": "The American Adventure",
+"items": [
+{
+"n": "Chocolate-covered Cherry Shake",
+"p": 6.79,
+"t": "w",
+"new": 1,
+"veg": 1
+}
+]
+},
+{
+"name": "Block & Hans",
+"where": "The American Adventure",
+"items": [
+{
+"n": "Frozen Merry Punch",
+"p": 6.29,
+"t": "d",
+"new": 1,
+"veg": 1
+},
+{
+"n": "Frozen Merry Punch, spirited",
+"p": 18,
+"t": "a",
+"new": 1,
+"veg": 1
+}
+]
+},
+{
+"name": "Shi Wasu Holiday Kitchen",
+"where": "Japan",
+"items": [
+{
+"n": "Sushi Tree Roll",
+"p": 7.75,
+"t": "s"
+},
+{
+"n": "Miso Ramen",
+"p": 8.5,
+"t": "s",
+"new": 1
+},
+{
+"n": "Toshikoshi Soba",
+"p": 8.5,
+"t": "s"
+},
+{
+"n": "Strawberry-Chocolate Bun",
+"p": 8,
+"t": "w",
+"new": 1,
+"veg": 1
+},
+{
+"n": "Yuzu Refresher",
+"p": 7,
+"t": "d",
+"veg": 1
+},
+{
+"n": "Japanese Punch",
+"p": 8.25,
+"t": "a",
+"veg": 1
+},
+{
+"n": "Soba Beer Ale",
+"p": "$5.75 / $9.75",
+"t": "a",
+"new": 1,
+"veg": 1
+},
+{
+"n": "Spicy Plum Sake",
+"p": 14.5,
+"t": "a",
+"new": 1,
+"veg": 1
+},
+{
+"n": "Chocolate Nigori Sake",
+"p": 14.5,
+"t": "a",
+"veg": 1
+}
+]
+},
+{
+"name": "Tangierine Café: Flavors of the Medina",
+"where": "Morocco",
+"items": [
+{
+"n": "Chorba",
+"p": 6.79,
+"t": "s",
+"new": 1
+},
+{
+"n": "Spiced Flank Steak Hummus Bowl",
+"p": 7.29,
+"t": "s"
+},
+{
+"n": "Chermoula Chicken Hummus Bowl",
+"p": 6.79,
+"t": "s"
+},
+{
+"n": "Ras el Hanout Cauliflower Bowl",
+"p": 6.49,
+"t": "s",
+"vegan": 1,
+"veg": 1
+},
+{
+"n": "Sparkling Holiday Fig Cocktail",
+"p": 11.75,
+"t": "a",
+"veg": 1
+},
+{
+"n": "Coronado Vanilla Chai Hard Cider",
+"p": "$6.25 / $9.75",
+"t": "a",
+"new": 1,
+"veg": 1
+},
+{
+"n": "Keel Farms Fig & Cranberry Hard Cider",
+"p": "$6.25 / $9.75",
+"t": "a",
+"new": 1,
+"veg": 1
+},
+{
+"n": "B. Nektar Spiced Poached Perry",
+"p": "$6.25 / $9.75",
+"t": "a",
+"veg": 1
+},
+{
+"n": "Hard Cider Flight",
+"p": 11.75,
+"t": "a",
+"veg": 1
+}
+]
+},
+{
+"name": "L'Chaim! Holiday Kitchen",
+"where": "between Morocco and France",
+"items": [
+{
+"n": "Brisket Nosh",
+"p": 7.79,
+"t": "s",
+"new": 1
+},
+{
+"n": "Potato Latkes",
+"p": 4.99,
+"t": "s",
+"vegan": 1,
+"veg": 1
+},
+{
+"n": "Smoked Salmon Potato Latke",
+"p": 6.49,
+"t": "s"
+},
+{
+"n": "Mickey Almond Black and White Cookie",
+"p": 4.29,
+"t": "w",
+"veg": 1
+},
+{
+"n": "Raspberry-Walnut Rugelach",
+"p": 4.29,
+"t": "w",
+"veg": 1
+},
+{
+"n": "Brooklyn Black Chocolate Stout",
+"p": "$6.25 / $9.75",
+"t": "a",
+"veg": 1
+},
+{
+"n": "Frozen New York Whiskey Sour",
+"p": 12.75,
+"t": "a",
+"veg": 1
+}
+]
+},
+{
+"name": "Le Marché de Noël",
+"where": "France",
+"items": [
+{
+"n": "Poulet Truffe",
+"p": 9.95,
+"t": "s",
+"new": 1
+},
+{
+"n": "Burger de Saumon",
+"p": 9.95,
+"t": "s",
+"new": 1
+},
+{
+"n": "Macaron de Noël aux Épices",
+"p": 9.5,
+"t": "w",
+"veg": 1
+},
+{
+"n": "Vin Chaud (mulled wine)",
+"p": 9.95,
+"t": "a",
+"veg": 1
+},
+{
+"n": "Frozen Hot Chocolate Martini",
+"p": 14.75,
+"t": "a",
+"veg": 1
+},
+{
+"n": "Maison Andel Crémant Brut Rosé",
+"p": 7.5,
+"t": "a",
+"new": 1,
+"veg": 1
+}
+]
+},
+{
+"name": "UK Beer Cart",
+"where": "United Kingdom",
+"items": [
+{
+"n": "Christmas Cake Coffee",
+"p": 18,
+"t": "a",
+"new": 1,
+"veg": 1
+}
+]
+},
+{
+"name": "Yukon Holiday Kitchen",
+"where": "Canada",
+"items": [
+{
+"n": "Beef Bourguignon",
+"p": 7.99,
+"t": "s"
+},
+{
+"n": "Seared Salmon",
+"p": 7.79,
+"t": "s"
+},
+{
+"n": "Maple Leaf Shortbread Cookie",
+"p": 4.29,
+"t": "w",
+"veg": 1
+},
+{
+"n": "Frozen Joffrey's Coffee",
+"p": 5.29,
+"t": "d",
+"veg": 1
+},
+{
+"n": "Frozen Joffrey's Coffee with maple whiskey",
+"p": 14.75,
+"t": "a",
+"veg": 1
+},
+{
+"n": "81Bay Peanut Butter Banana Porter",
+"p": "$6.25 / $9.75",
+"t": "a",
+"veg": 1
+},
+{
+"n": "Playalinda Maple Cookie Blonde Ale",
+"p": "$6.25 / $9.75",
+"t": "a",
+"veg": 1
+},
+{
+"n": "Collective Arts Chocolate & Orange Stout",
+"p": "$6.25 / $9.75",
+"t": "a",
+"new": 1,
+"veg": 1
+},
+{
+"n": "Beer Flight",
+"p": 13.5,
+"t": "a",
+"veg": 1
+}
+]
+},
+{
+"name": "La Poutinerie (Air Canada)",
+"where": "near Canada",
+"items": [
+{
+"n": "English Pub Poutine",
+"p": 11.99,
+"t": "s",
+"new": 1
+},
+{
+"n": "Northern Crimson Slushy",
+"p": 6.29,
+"t": "d",
+"new": 1,
+"veg": 1
+},
+{
+"n": "Northern Crimson Mule",
+"p": 15,
+"t": "a",
+"new": 1,
+"veg": 1
+}
+]
+}
+]
+},
+{
+"area": "Between World Showcase & Imagination",
+"booths": [
+{
+"name": "Holiday Sweets & Treats",
+"where": "near Port of Entry",
+"items": [
+{
+"n": "Chocolate-Peppermint Soft-serve",
+"p": 6.79,
+"t": "w",
+"new": 1,
+"veg": 1
+},
+{
+"n": "Chocolate-Peppermint Shake",
+"p": 5.29,
+"t": "w",
+"veg": 1
+},
+{
+"n": "Festive Flight with Hot Cocoa",
+"p": 6.79,
+"t": "w",
+"veg": 1
+},
+{
+"n": "Hot Cocoa (Joffrey's)",
+"p": 4.19,
+"t": "d",
+"veg": 1
+},
+{
+"n": "Hot Cocoa with liqueur",
+"p": "$12.25–$15.50",
+"t": "a",
+"veg": 1
+},
+{
+"n": "Chocolate-Peppermint Shake, spirited",
+"p": 12.5,
+"t": "a",
+"veg": 1
+},
+{
+"n": "Playalinda Eggnog Cheesecake White Stout",
+"p": 13.25,
+"t": "a",
+"veg": 1
+},
+{
+"n": "Intracoastal Red Velvet Cake Cream Ale",
+"p": 13.25,
+"t": "a",
+"new": 1,
+"veg": 1
+}
+]
+},
+{
+"name": "Swirled Showcase",
+"where": "walkway to Imagination",
+"items": [
+{
+"n": "Liquid Nitrogen Eggnog Cheesecake Mousse",
+"p": 5.79,
+"t": "w",
+"new": 1,
+"veg": 1
+},
+{
+"n": "Soft-serve waffle cone",
+"p": 6.29,
+"t": "w",
+"veg": 1
+},
+{
+"n": "Soda Float",
+"p": 6.79,
+"t": "w",
+"veg": 1
+},
+{
+"n": "Yuletide Float",
+"p": 12.75,
+"t": "a",
+"veg": 1
+},
+{
+"n": "Dubai-style Chocolate Liqueur Float",
+"p": 13.5,
+"t": "a",
+"new": 1,
+"veg": 1
+}
+]
+},
+{
+"name": "Mele Kalikimaka Holiday Kitchen",
+"where": "walkway to Imagination",
+"items": [
+{
+"n": "Kālua Pork",
+"p": 6.29,
+"t": "s"
+},
+{
+"n": "Lomilomi Salmon",
+"p": 6.79,
+"t": "s"
+},
+{
+"n": "Coffee-Mocha Cookie",
+"p": 3.99,
+"t": "w",
+"veg": 1
+},
+{
+"n": "Melon Breeze",
+"p": 14.25,
+"t": "a",
+"veg": 1
+},
+{
+"n": "POG Sparkling Wine",
+"p": 12,
+"t": "a",
+"new": 1,
+"veg": 1
+},
+{
+"n": "Civil Society Sticky Business IPA",
+"p": "$6.25 / $9.75",
+"t": "a",
+"new": 1,
+"veg": 1
+}
+]
+},
+{
+"name": "Diwali Holiday Kitchen",
+"where": "walkway to Imagination",
+"items": [
+{
+"n": "Pani Puri",
+"p": 5.99,
+"t": "s",
+"new": 1,
+"vegan": 1,
+"veg": 1
+},
+{
+"n": "Chicken Biryani",
+"p": 6.49,
+"t": "s",
+"new": 1
+},
+{
+"n": "Mango Mousse Cup",
+"p": 4.99,
+"t": "w",
+"new": 1,
+"vegan": 1,
+"veg": 1
+},
+{
+"n": "Thandai Milkshake",
+"p": 5.49,
+"t": "w",
+"new": 1,
+"veg": 1
+}
+],
+"isNew": 1
+},
+{
+"name": "Nochebuena Cocina",
+"where": "walkway to Imagination",
+"items": [
+{
+"n": "Rotisserie Lechón",
+"p": 6.79,
+"t": "s",
+"new": 1
+},
+{
+"n": "Plancha-seared Corvina",
+"p": 7.49,
+"t": "s",
+"new": 1
+},
+{
+"n": "Pan de Jamón",
+"p": 6.19,
+"t": "s"
+},
+{
+"n": "Bauducco Chocottone",
+"p": 5.49,
+"t": "w",
+"new": 1,
+"veg": 1
+},
+{
+"n": "Ponche Navideño",
+"p": 4.29,
+"t": "d",
+"veg": 1
+},
+{
+"n": "3 Daughters 3 Kings Cake Hard Cider",
+"p": "$6.25 / $9.75",
+"t": "a",
+"new": 1,
+"veg": 1
+}
+]
+}
+]
+},
+{
+"area": "Joffrey's holiday lattes",
+"booths": [
+{
+"name": "Joffrey's Coffee & Tea",
+"where": "around the park",
+"items": [
+{
+"n": "Mallow Drop Latte (American Adventure)",
+"p": 7.49,
+"t": "d",
+"new": 1
+},
+{
+"n": "Sugar Sleigh Bells Latte (World Discovery)",
+"p": 7.49,
+"t": "d",
+"new": 1,
+"veg": 1
+},
+{
+"n": "Candy Cane Latte (near Disney Traders)",
+"p": 7.49,
+"t": "d",
+"new": 1,
+"veg": 1
+},
+{
+"n": "Berry Merry Snowball Latte (UK–Canada)",
+"p": 7.49,
+"t": "d",
+"new": 1,
+"veg": 1
+}
+]
+}
+]
+}
+]
+}

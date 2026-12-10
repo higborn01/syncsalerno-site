@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Epcot Holiday Eats</title>
+<title>Epcot Festival Eats</title>
 <meta name="theme-color" content="#0f2a1d">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Holiday Eats">
+<meta name="apple-mobile-web-app-title" content="Epcot Eats">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -45,6 +45,9 @@ li{display:flex;align-items:center;border-top:1px solid var(--line);min-height:5
 li.done .box{background:var(--done);border-color:var(--done);color:#0b2016}
 li.done .nm{text-decoration:line-through;color:var(--muted)}
 .nm{flex:1}
+.tag.vg{background:#7fbf8e}
+select{margin-top:6px;max-width:100%;background:#0a1c13;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:15px}
+.note{background:#3a2a0b;border:1px solid #6b5418;color:#f6e2b0;border-radius:12px;padding:10px 12px;margin:10px 4px;font-size:14px}
 .tag{font-size:11px;font-weight:700;color:#2a1d00;background:var(--gold);border-radius:6px;padding:1px 5px;margin-left:5px;vertical-align:2px}
 .pr{color:var(--muted);font-size:14px;white-space:nowrap;margin-left:6px}
 .star{flex:none;width:54px;height:54px;border:0;background:none;font-size:23px;color:#5d7f6a}
@@ -56,8 +59,9 @@ footer button{margin-top:10px;background:none;border:1px solid var(--line);color
 </head>
 <body>
 <header>
-  <h1>🎄 Epcot Holiday Eats</h1>
-  <div class="sub">Festival of the Holidays · Nov 27 – Dec 30, 2026</div>
+  <h1 id="title">Epcot Festival Eats</h1>
+  <div class="sub" id="sub">Loading menus…</div>
+  <select id="pick" hidden aria-label="Festival"></select>
   <div class="bar"><i id="bar"></i></div>
   <div class="prog" id="prog"></div>
   <div class="row" id="views">
@@ -70,6 +74,7 @@ footer button{margin-top:10px;background:none;border:1px solid var(--line);color
     <button class="chip" data-v="new">New</button>
   </div>
   <div class="row">
+    <button class="chip" id="diet" data-d="">Any diet</button>
     <button class="chip" id="hide">Hide eaten</button>
     <button class="chip" id="fold">Fold all</button>
   </div>
@@ -78,50 +83,90 @@ footer button{margin-top:10px;background:none;border:1px solid var(--line);color
 <main id="list"></main>
 <footer>
   Tap ☆ to mark a must-get, tap the item to tick it off. Ticks stay on this phone.<br>
-  Menus from WDW News Today and Disney Food Blog, booth list checked on Disney's site. Prices can change in the park.<br>
+  <span id="srcnote"></span><br>
+  <span class="tag vg" style="margin:0">VEGAN</span> = marked plant-based. <span id="vegnote"></span><br>
   <button id="reset">Clear all ticks and stars</button>
 </footer>
-<script src="data.js"></script>
 <script>
-const KEY="epcotHolidays2026", st=JSON.parse(localStorage.getItem(KEY)||'{"done":{},"must":{},"closed":{}}');
-let view="all", hide=false;
+const $=i=>document.getElementById(i);
+let F=null,AREAS=[],KEY="",st={done:{},must:{},closed:{}},view="all",hide=false,diet="";
 const save=()=>localStorage.setItem(KEY,JSON.stringify(st));
 const id=(b,n)=>b+"|"+n;
 const money=p=>typeof p==="number"?"$"+p.toFixed(2):p;
-const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const nice=s=>new Date(s+"T12:00").toLocaleDateString("en-US",{month:"short",day:"numeric"});
+const DIETS=[["","Any diet"],["veg","🌱 Vegetarian"],["vegan","🌱 Vegan"]];
 function keep(it,booth,q){
-  const [n,,t,nw]=it, k=id(booth.name,n);
+  const k=id(booth.name,it.n),t=it.t;
   if(hide&&st.done[k])return false;
   if(view==="must"&&!st.must[k])return false;
   if("swd".includes(view)&&view.length===1&&t!==view&&!(view==="d"&&t==="a"))return false;
   if(view==="na"&&t==="a")return false;
-  if(view==="new"&&!nw&&!booth.isNew)return false;
-  if(q&&!(n+" "+booth.name+" "+booth.where).toLowerCase().includes(q))return false;
+  if(view==="new"&&!it.new&&!booth.isNew)return false;
+  if(diet&&!it[diet])return false;
+  if(q&&!(it.n+" "+(it.d||"")+" "+booth.name+" "+booth.where).toLowerCase().includes(q))return false;
   return true;
 }
 function render(){
-  const q=document.getElementById("q").value.trim().toLowerCase(); let html="", shown=0;
+  const q=$("q").value.trim().toLowerCase(); let html="", shown=0;
+  if(F&&today()>F.end)html+=`<div class="note">This festival ended ${nice(F.end)}. The next festival's menus show up here once they're posted.</div>`;
+  else if(F&&today()<F.start)html+=`<div class="note">Starts ${nice(F.start)}. Menus can still change before then.</div>`;
   for(const a of AREAS){
     let ah="";
     for(const b of a.booths){
       const items=b.items.filter(it=>keep(it,b,q)); if(!items.length)continue;
-      const done=b.items.filter(it=>st.done[id(b.name,it[0])]).length;
+      const done=b.items.filter(it=>st.done[id(b.name,it.n)]).length;
       ah+=`<section class="booth${st.closed[b.name]&&!q?" closed":""}" data-b="${esc(b.name)}"><div class="bh"><b>${esc(b.name)}${b.isNew?'<span class="tag">NEW</span>':""}<small>${esc(b.where)}</small></b><span class="cnt">${done}/${b.items.length}</span><span class="caret">▾</span></div><ul>`;
       for(const it of items){
-        const k=id(b.name,it[0]); shown++;
-        ah+=`<li class="${st.done[k]?"done ":""}${st.must[k]?"must":""}" data-k="${esc(k)}"><div class="tick"><span class="box">✓</span><span class="nm">${esc(it[0])}${it[3]?'<span class="tag">NEW</span>':""}${it[2]==="a"?" 🍷":""}</span><span class="pr">${esc(money(it[1]))}</span></div><button class="star" aria-label="Must-get">${st.must[k]?"★":"☆"}</button></li>`;
+        const k=id(b.name,it.n); shown++;
+        ah+=`<li class="${st.done[k]?"done ":""}${st.must[k]?"must":""}" data-k="${esc(k)}"><div class="tick"><span class="box">✓</span><span class="nm">${esc(it.n)}${it.new?'<span class="tag">NEW</span>':""}${it.vegan?'<span class="tag vg">VEGAN</span>':""}${it.t==="a"?" 🍷":""}</span><span class="pr">${esc(money(it.p))}</span></div><button class="star" aria-label="Must-get">${st.must[k]?"★":"☆"}</button></li>`;
       }
       ah+="</ul></section>";
     }
     if(ah)html+=`<h2>${esc(a.area)}</h2>`+ah;
   }
-  document.getElementById("list").innerHTML=shown?html:`<div class="empty">${view==="must"?"No must-gets yet. Tap ☆ next to anything you want to try.":"Nothing here."}</div>`;
+  $("list").innerHTML=shown?html:html+`<div class="empty">${view==="must"?"No must-gets yet. Tap ☆ next to anything you want to try.":"Nothing here."}</div>`;
   let tot=0,dn=0,mt=0,md=0;
-  for(const a of AREAS)for(const b of a.booths)for(const it of b.items){const k=id(b.name,it[0]);tot++;if(st.done[k])dn++;if(st.must[k]){mt++;if(st.done[k])md++}}
-  document.getElementById("bar").style.width=(mt?md/mt:dn/tot)*100+"%";
-  document.getElementById("prog").textContent=mt?`${md} of ${mt} must-gets eaten · ${dn} items total`:`${dn} of ${tot} eaten · tap ☆ to pick must-gets`;
+  for(const a of AREAS)for(const b of a.booths)for(const it of b.items){const k=id(b.name,it.n);tot++;if(st.done[k])dn++;if(st.must[k]){mt++;if(st.done[k])md++}}
+  $("bar").style.width=(mt?md/mt:tot?dn/tot:0)*100+"%";
+  $("prog").textContent=mt?`${md} of ${mt} must-gets eaten · ${dn} items total`:`${dn} of ${tot} eaten · tap ☆ to pick must-gets`;
 }
-document.getElementById("list").addEventListener("click",e=>{
+function show(fest,data,checked){
+  F=data;AREAS=data.areas;KEY=data.key||("epcotEats"+data.id);
+  st=JSON.parse(localStorage.getItem(KEY)||'{"done":{},"must":{},"closed":{}}');
+  $("title").textContent=(data.emoji||"🎡")+" Epcot "+data.name.replace(/^Festival of the /,"").replace(/ Festival$/,"").replace(/^Holidays$/,"Holiday")+" Eats";
+  $("sub").textContent=`${data.name} · ${nice(data.start)} – ${nice(data.end)}, ${data.end.slice(0,4)}`;
+  $("srcnote").textContent=`Menus: ${data.source}.${checked?" Checked for new menus "+nice(checked)+".":""} Prices can change in the park.`;
+  $("vegnote").textContent=data.vegNote?data.vegNote.replace(/^Vegan = [^.]*\.\s*/,""):"";
+  document.title=$("title").textContent.slice(2).trim();
+  render();
+}
+function choose(list){
+  const t=today(),pick=sessionStorage.getItem("epcotEatsPick");
+  if(pick&&list.some(f=>f.id===pick))return pick;
+  const now=list.find(f=>f.start<=t&&t<=f.end);if(now)return now.id;
+  const next=list.filter(f=>f.start>t).sort((a,b)=>a.start<b.start?-1:1)[0];
+  const last=list.filter(f=>f.end<t).sort((a,b)=>a.end>b.end?-1:1)[0];
+  return (next&&(!last||next.start<=addDays(t,45)))?next.id:(last||next).id;
+}
+function addDays(s,n){const d=new Date(s+"T12:00");d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)}
+async function getJSON(url){const r=await fetch(url,{cache:"no-cache"});if(!r.ok)throw new Error(r.status);return r.json()}
+async function load(idOverride){
+  let index,data;
+  try{index=await getJSON("festivals/index.json");localStorage.setItem("epcotEatsIndex",JSON.stringify(index))}
+  catch(e){index=JSON.parse(localStorage.getItem("epcotEatsIndex")||"null")}
+  if(!index||!index.festivals.length){$("sub").textContent="Couldn't load the menus. Check your connection and reopen.";return}
+  const list=index.festivals, fid=idOverride||choose(list), fest=list.find(f=>f.id===fid);
+  const pk=$("pick");
+  if(list.length>1){pk.hidden=false;pk.innerHTML=list.slice().reverse().map(f=>`<option value="${esc(f.id)}"${f.id===fid?" selected":""}>${esc(f.emoji+" "+f.year+" "+f.name)}</option>`).join("")}
+  try{data=await getJSON("festivals/"+fest.file);localStorage.setItem("epcotEatsData:"+fid,JSON.stringify(data))}
+  catch(e){data=JSON.parse(localStorage.getItem("epcotEatsData:"+fid)||"null")}
+  if(!data){$("sub").textContent="Couldn't load the menus. Check your connection and reopen.";return}
+  show(fest,data,index.checked);
+}
+$("pick").onchange=e=>{sessionStorage.setItem("epcotEatsPick",e.target.value);load(e.target.value);scrollTo(0,0)};
+$("list").addEventListener("click",e=>{
   const li=e.target.closest("li");
   if(li){const k=li.dataset.k;
     if(e.target.closest(".star")){st.must[k]?delete st.must[k]:st.must[k]=1}
@@ -130,15 +175,17 @@ document.getElementById("list").addEventListener("click",e=>{
   const bh=e.target.closest(".bh");
   if(bh){const n=bh.parentNode.dataset.b;st.closed[n]?delete st.closed[n]:st.closed[n]=1;save();render()}
 });
-document.getElementById("views").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;view=c.dataset.v;
+$("views").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;view=c.dataset.v;
   document.querySelectorAll("#views .chip").forEach(x=>x.classList.toggle("on",x===c));render();scrollTo(0,0)});
-document.getElementById("hide").onclick=e=>{hide=!hide;e.target.classList.toggle("on",hide);render()};
-document.getElementById("fold").onclick=()=>{const all=AREAS.flatMap(a=>a.booths.map(b=>b.name));const anyOpen=all.some(n=>!st.closed[n]);
-  st.closed={};if(anyOpen)all.forEach(n=>st.closed[n]=1);document.getElementById("fold").textContent=anyOpen?"Open all":"Fold all";save();render()};
-document.getElementById("q").addEventListener("input",render);
-let armed=0;document.getElementById("reset").onclick=e=>{if(!armed){armed=1;e.target.textContent="Tap again to clear everything";setTimeout(()=>{armed=0;e.target.textContent="Clear all ticks and stars"},3000);return}
+$("diet").onclick=e=>{const i=(DIETS.findIndex(d=>d[0]===diet)+1)%DIETS.length;diet=DIETS[i][0];
+  e.target.textContent=DIETS[i][1];e.target.classList.toggle("on",!!diet);render()};
+$("hide").onclick=e=>{hide=!hide;e.target.classList.toggle("on",hide);render()};
+$("fold").onclick=()=>{const all=AREAS.flatMap(a=>a.booths.map(b=>b.name));const anyOpen=all.some(n=>!st.closed[n]);
+  st.closed={};if(anyOpen)all.forEach(n=>st.closed[n]=1);$("fold").textContent=anyOpen?"Open all":"Fold all";save();render()};
+$("q").addEventListener("input",render);
+let armed=0;$("reset").onclick=e=>{if(!armed){armed=1;e.target.textContent="Tap again to clear everything";setTimeout(()=>{armed=0;e.target.textContent="Clear all ticks and stars"},3000);return}
   st.done={};st.must={};save();armed=0;e.target.textContent="Cleared";render()};
-render();
+load();
 </script>
 </body>
 </html>

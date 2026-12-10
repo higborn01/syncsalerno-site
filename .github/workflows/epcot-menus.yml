@@ -1,0 +1,43 @@
+name: Check Epcot festival menus
+
+on:
+  schedule:
+    - cron: "17 12 * * 1"   # Mondays, about 7-8 AM Eastern
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only print what the script finds, save nothing"
+        type: boolean
+        default: false
+      only:
+        description: "Limit to one festival, like 2026-holidays (optional)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: epcot-menus
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Look for new menus
+        env:
+          DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
+          ONLY: ${{ inputs.only && format('--only={0}', inputs.only) || '' }}
+        run: python3 -I .github/scripts/epcot_menus.py $DRY $ONLY
+      - name: Save changes
+        if: ${{ !cancelled() && !inputs.dry_run }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add epcot-holidays/festivals
+          if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
+          git commit -m "Update Epcot festival menus"
+          git push
