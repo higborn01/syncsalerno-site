@@ -185,7 +185,7 @@ def parse(content):
                 it["t"] = kind(it["n"], d)
                 if names.count(it["n"]) > 1:  # same name twice in a booth: tell them apart
                     it["n"] += " (with alcohol)" if it["t"] == "a" else " (no alcohol)" if it["t"] == "d" else f" ({it['p']})"
-                text = f"{it['n']} {d}" + (f" {b['name']}" if MEAT.search(b["name"]) else "")
+                text = f"{it['n']} {d}" + (f" {b['name']}" if it["t"] == "s" and MEAT.search(b["name"]) else "")  # e.g. flavors at a wing booth
                 if re.search(r"plant[- ]based|\bvegan\b", text, re.I): it["vegan"] = it["veg"] = 1
                 elif not MEAT.search(text) and not GELATIN.search(text): it["veg"] = 1
                 if not it["p"]: it["p"] = "price not listed"
