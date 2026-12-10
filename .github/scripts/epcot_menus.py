@@ -38,11 +38,13 @@ def find_posts(year):
     found = {}
     for p in get_json(f"{API}?{q}"):
         t = html.unescape(p["title"]["rendered"]).lower()
-        if "full menu" not in t or str(year) not in t or "epcot" not in t:
+        if "full menu" not in t or str(year) not in t or "epcot" not in t or re.search(r"recap|daily|round-?up", t):
             continue
         for fid, *_rest, pat in FESTIVALS:
-            if re.search(pat, t) and (fid not in found or p["date"] > found[fid]["date"]):
-                found[fid] = p
+            if re.search(pat, t):
+                found.setdefault(fid, []).append(p)
+    for fid in found:  # titles that start with "Full Menus" first, then newest
+        found[fid] = sorted(found[fid], key=lambda p: (html.unescape(p["title"]["rendered"]).lower().startswith("full menu"), p["date"]), reverse=True)
     return found
 
 class Blocks(HTMLParser):
@@ -177,22 +179,30 @@ def main():
         except Exception as e:
             problems.append(f"search {year}: {e}"); continue
         for fid, name, emoji, _ in FESTIVALS:
-            post = posts.get(fid)
+            cands = posts.get(fid) or []
             key = f"{year}-{fid}"
-            if not post or (only and only != key): continue
+            if not cands or (only and only != key): continue
+            post = cands[0]
             path = os.path.join(OUT, key + ".json")
             old = json.load(open(path)) if os.path.exists(path) else None
             if old and old.get("locked") and not dry:
                 print(f"{key}: hand-checked file, left alone"); continue
             if old and old.get("sourceModified") == post["modified"] and not dry:
                 print(f"{key}: no change since {post['modified']}"); continue
-            try:
-                full = get_json(f"{API}/{post['id']}?_fields=content,modified")
-                areas = parse(full["content"]["rendered"])
-                start, end = dates(full["content"]["rendered"], year)
-            except Exception as e:
-                problems.append(f"{key}: {e}"); continue
-            nb = sum(len(a["booths"]) for a in areas); ni = sum(len(b["items"]) for a in areas for b in a["booths"])
+            best = None
+            for post in cands[:4]:
+                try:
+                    full = get_json(f"{API}/{post['id']}?_fields=content,modified")
+                    areas = parse(full["content"]["rendered"])
+                    start, end = dates(full["content"]["rendered"], year)
+                except Exception as e:
+                    print(f"{key}: could not read {post['link']}: {e}"); continue
+                nb = sum(len(a["booths"]) for a in areas); ni = sum(len(b["items"]) for a in areas for b in a["booths"])
+                if best is None or ni > best[3]: best = (post, areas, (start, end), ni, nb)
+                if nb >= MIN_BOOTHS and ni >= MIN_ITEMS: break
+            if best is None:
+                problems.append(f"{key}: no post could be read"); continue
+            post, areas, (start, end), ni, nb = best
             nv = sum(1 for a in areas for b in a["booths"] for i in b["items"] if i.get("vegan"))
             print(f"{key}: {nb} booths, {ni} items, {nv} plant-based, dates {start} to {end}, from {post['link']}")
             if dry:
