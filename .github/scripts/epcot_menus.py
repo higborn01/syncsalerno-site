@@ -92,7 +92,8 @@ def kind(name, desc):
     text = f"{name} {desc}"
     shake = re.search(r"\b(milkshake|shake|float|sundae)\b", name, re.I)
     if re.search(r"non-?alcoholic", text, re.I): return "w" if shake else "d"
-    if ALC.search(name) or (ALC.search(desc) and (DRINK.search(name) or not SWEET.search(name))): return "a"
+    food_desc = re.match(r"^(with|served|topped|in a|on a|featuring)\b", desc, re.I) or MEAT.search(text) or SWEET.search(name)
+    if ALC.search(name) or (ALC.search(desc) and (DRINK.search(name) or not food_desc)): return "a"
     if shake and not ALC.search(name): return "w"
     if DRINK.search(name) and not SWEET.search(name): return "d"
     if SWEET.search(name): return "w"
@@ -147,10 +148,9 @@ def parse(content):
             names = [it["n"] for it in b["items"]]
             for it in b["items"]:
                 d = it.pop("desc", "")
-                if names.count(it["n"]) > 1:  # same name twice in a booth: tell them apart
-                    extra = re.sub(r"\s*\((?:non-?alcoholic|plant-based)\)\s*", "", d, flags=re.I).strip()
-                    it["n"] += f" ({extra[:45]})" if extra else (" (no alcohol)" if re.search("non-?alcoholic", d, re.I) else f" ({it['p']})")
                 it["t"] = kind(it["n"], d)
+                if names.count(it["n"]) > 1:  # same name twice in a booth: tell them apart
+                    it["n"] += " (with alcohol)" if it["t"] == "a" else " (no alcohol)" if it["t"] == "d" else f" ({it['p']})"
                 text = f"{it['n']} {d}"
                 if re.search(r"plant[- ]based|\bvegan\b", text, re.I): it["vegan"] = it["veg"] = 1
                 elif not MEAT.search(text) and not GELATIN.search(text): it["veg"] = 1
@@ -219,6 +219,8 @@ def main():
                             flags = "".join(k for k in ("new", "veg", "vegan") if i.get(k))
                             print(f"      - [{i['t']}] {i['n']} | {i['p']} | {flags}")
                 continue
+            if end and end < today.isoformat():
+                print(f"{key}: festival already over, not added"); continue
             if nb < MIN_BOOTHS or ni < MIN_ITEMS or not start:
                 problems.append(f"{key}: parse looks wrong ({nb} booths, {ni} items, dates {start}), not saved"); continue
             data = {"id": key, "name": name, "year": year, "start": start, "end": end, "emoji": emoji,
