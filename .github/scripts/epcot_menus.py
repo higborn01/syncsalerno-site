@@ -26,6 +26,7 @@ FESTIVALS = [  # id, display name, emoji, title pattern
     ("holidays", "Festival of the Holidays", "🎄", r"festival of the holidays"),
 ]
 MIN_BOOTHS, MIN_ITEMS = 8, 50
+TYPICAL_END = {"arts": "02-23", "flower-garden": "06-01", "food-wine": "11-21", "holidays": "12-30"}  # used only when a post gives no end date
 
 def get_json(url):
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
@@ -51,13 +52,16 @@ class Blocks(HTMLParser):
     """Flattens the post into (tag, text, bold_text) blocks for h2-h5, p and li."""
     KEEP = {"h2", "h3", "h4", "h5", "p", "li"}
     def __init__(self):
-        super().__init__(); self.out = []; self.cur = None; self.bold = 0; self.skip = 0
+        super().__init__(); self.out = []; self.cur = None; self.bold = 0; self.skip = 0; self.depth = 0
     def handle_starttag(self, tag, attrs):
         cls = dict(attrs).get("class") or ""
         if tag == "div" and "table-of-contents" in cls: self.skip += 1
         elif self.skip and tag == "div": self.skip += 1
         if self.skip: return
-        if tag in self.KEEP: self.cur = [tag, "", ""]
+        if tag in self.KEEP:
+            if tag == "li" and self.cur and self.cur[0] == "li": self._flush()  # nested list: parent first
+            self.cur = [tag, "", "", self.depth]
+        elif tag in ("ul", "ol"): self.depth += 1
         elif tag in ("strong", "b"): self.bold += 1
         elif tag == "br" and self.cur: self.cur[1] += "\n"; self.cur[2] += "\n" if self.bold else ""
     def handle_endtag(self, tag):
@@ -65,10 +69,15 @@ class Blocks(HTMLParser):
             if tag == "div": self.skip -= 1
             return
         if tag in ("strong", "b"): self.bold = max(0, self.bold - 1)
+        elif tag in ("ul", "ol"):
+            if self.cur and self.cur[0] == "li" and self.cur[3] >= self.depth: self._flush()
+            self.depth = max(0, self.depth - 1)
         elif tag in self.KEEP and self.cur and self.cur[0] == tag:
-            t = re.sub(r"[ \t  ]+", " ", self.cur[1]).strip()
-            if t: self.out.append((tag, t, self.cur[2].strip()))
-            self.cur = None
+            self._flush()
+    def _flush(self):
+        t = re.sub(r"[ \t  ]+", " ", self.cur[1]).strip()
+        if t: self.out.append((self.cur[0], t, self.cur[2].strip(), self.cur[3]))
+        self.cur = None
     def handle_data(self, d):
         if self.cur is not None and not self.skip:
             self.cur[1] += d
@@ -80,7 +89,7 @@ NEW = re.compile(r"^\(?new!?\)?\s*[:!-]?\s*", re.I)
 ALC = re.compile(r"\b(beer|ale|ipa|lager|pilsner|stout|porter|cider|perry|wine|ros[eé]|prosecco|champagne|cava|cr[eé]mant|moscato|riesling|sangria|margarita|martini|mule|cocktail|liqueur|vodka|tequila|mezcal|whisk(e)?y|bourbon|rum|gin|sake|soju|sh[oō]ch[uū]|schnapps|moonshine|spirited|mimosa|spritz|sour|punch with|flight|gl[uü]hwein|vin chaud|lambrusco|hefeweizen|weissbier|kristallweissbier|draft|brew(ing|ery)|aglianico|greco|tufo|amaro|limoncello|aperol|bellini|daiquiri|mojito|old fashioned|negroni)\b", re.I)
 DRINK = re.compile(r"\b(cocoa|coffee|latte|espresso|tea|milkshake|shake|soda|float|lemonade|juice|smoothie|slush(y|ie)?|refresher|punch|horchata|chai|cold brew|frapp|cider|eggnog|ponche|drink|water|boba)\b", re.I)
 SWEET = re.compile(r"\b(cookie|cake|cheesecake|cupcake|brownie|blondie|churro|macaron|doughnut|donut|pie|tart|mousse|bar|pudding|fudge|candy|bark|chocolate|sundae|ice cream|gelato|soft-serve|sorbet|whip|cannoli|bolle|baklava|cobbler|truffle|nonpareils|crumb|strudel|rugelach|biscotto|biscotti|shortbread|bun|bao|beignet|cr[eê]pe|waffle|scone|eclair|[eé]clair|parfait|panna cotta|tiramisu|flan|tres leches|trifle|meringue|praline|glazed (pecans|cashews|almonds|nuts)|marshmallow|caramel|cinnamon roll|sweet roll|chocottone|panettone|stollen|kouign|madeleine|lamington|brigadeiro|halwa|kulfi)\b", re.I)
-MEAT = re.compile(r"\b(beef|steak|brisket|veal|pork|ham|bacon|pancetta|prosciutto|salami|pepperoni|chorizo|sausage|bratwurst|wurst|hot dog|kielbasa|carnitas|barbacoa|birria|lech[oó]n|char siu|kalua|kālua|lamb|mutton|goat|venison|bison|chicken|turkey|duck|goose|quail|poulet|pollo|meat|meatball|short rib|oxtail|pastrami|corned|reuben|jam[oó]n|fish|salmon|saumon|tuna|cod|corvina|grouper|snapper|halibut|mahi|trout|tilapia|anchov\w*|sardine|shrimp|prawn|lobster|crab|krab|scallop|clam|mussel|oyster|octopus|calamari|squid|eel|caviar|roe|dashi|bonito|gelatin|lard|escargot|foie gras|gravy|poutine|bone marrow)\b", re.I)
+MEAT = re.compile(r"\b(beef|steak|brisket|veal|pork|ham|bacon|pancetta|prosciutto|salami|pepperoni|chorizo|sausage|bratwurst|wurst|hot dog|kielbasa|carnitas|barbacoa|birria|lech[oó]n|char siu|kalua|kālua|lamb|mutton|goat|venison|bison|chicken|turkey|duck|goose|quail|poulet|pollo|meat|meatball|short rib|oxtail|pastrami|corned|reuben|jam[oó]n|fish|salmon|saumon|tuna|cod|corvina|grouper|snapper|halibut|mahi|trout|tilapia|anchov\w*|sardine|shrimp|prawn|lobster|crab|krab|scallop|clam|mussel|oyster|octopus|calamari|squid|eel|caviar|roe|dashi|bonito|gelatin|lard|escargot|foie gras|gravy|poutine|bone marrow)(?:e?s)?\b", re.I)
 GELATIN = re.compile(r"\b(marshmallows?|mallows?|gumm(y|ies)|jell-?o)\b", re.I)
 
 def price_of(s):
@@ -96,6 +105,7 @@ def kind(name, desc):
     if ALC.search(name) or (ALC.search(desc) and (DRINK.search(name) or not food_desc)): return "a"
     if shake and not ALC.search(name): return "w"
     if DRINK.search(name) and not SWEET.search(name): return "d"
+    if MEAT.search(name): return "s"
     if SWEET.search(name): return "w"
     return "s"
 
@@ -105,21 +115,29 @@ def parse(content):
     def new_area(name):
         nonlocal area
         area = {"area": name, "booths": []}; areas.append(area)
-    for tag, text, bold in p.out:
+    label = ""  # a list item like "Wine flight:" that heads a nested list
+    for tag, text, bold, depth in p.out:
         low = text.lower()
         if tag == "h2":
             if "menu" in low and "festival" in low: continue
             new_area(text); booth = item = None; continue
+        if tag == "h3" and re.search(r"\bmenu$", text, re.I) and not re.search(PRICE, text) and len(text) < 90:
+            if area is None: new_area("Around the park")
+            isnew = bool(NEW.match(text)) and low.startswith("new")
+            bname = re.sub(r"\s+(festival\s+)?menu$", "", NEW.sub("", text) if isnew else text, flags=re.I).strip()
+            booth = {"name": bname, "where": "", "items": []}
+            if isnew: booth["isNew"] = 1
+            area["booths"].append(booth); item = None; continue
         loc = re.match(r"^(?P<b>.*?)\n?\s*location\s*:?\s*(?P<w>.+)$", text, re.I | re.S)
         is_booth = False
         if loc and len(text) < 160:
             bname = loc.group("b").strip() or (booth and not booth["items"] and booth["name"])
             if bname:
                 if booth and booth["name"] == bname and not booth["items"]:
-                    booth["where"] = loc.group("w").strip(); continue
-                is_booth, where = True, loc.group("w").strip()
+                    booth["where"] = clean_where(loc.group("w")); continue
+                is_booth, where = True, clean_where(loc.group("w"))
             elif booth and not booth["items"]:
-                booth["where"] = loc.group("w").strip(); continue
+                booth["where"] = clean_where(loc.group("w")); continue
         elif (tag in ("p", "h3") and bold and bold.strip() == text.strip() and not re.search(PRICE, text)
               and len(text) < 90 and not text[:1].islower()):
             bname, where, is_booth = text, "", True
@@ -133,11 +151,22 @@ def parse(content):
         if booth is None: continue
         m = ITEM.match(text) if tag in ("h3", "h4", "h5", "li", "p") and "\n" not in text else None
         nm_only = tag in ("h4", "h5") and not m
-        if m or nm_only:
+        if tag == "li" and depth <= 1: label = ""
+        if tag == "li" and not m and text.endswith(":"):
+            label = text[:-1].strip(); continue
+        li_only = tag == "li" and not m and "\n" not in text
+        if m or nm_only or li_only:
             raw = (m.group("name") if m else text).strip(" –-—")
+            desc0 = ""
+            if li_only:
+                c = raw.find(":")
+                if 0 < c < 90: raw, desc0 = raw[:c].strip(), raw[c + 1:].strip()
+            marks = re.findall(r"\((?:non-?alcoholic|plant-based|vegan)\)", raw, re.I)
+            raw = re.sub(r"\s*\((?:non-?alcoholic|plant-based|vegan)\)", "", raw, flags=re.I).strip()
+            desc0 = " ".join([desc0] + marks + ([f"({label})"] if label and depth > 1 else [])).strip()
             isnew = bool(NEW.match(raw)) and raw.lower().startswith("new")
             name = NEW.sub("", raw).strip() if isnew else raw
-            item = {"n": name, "p": price_of(m.group("price")) if m else "", "desc": ""}
+            item = {"n": name, "p": price_of(m.group("price")) if m else "", "desc": desc0}
             if isnew: item["new"] = 1
             booth["items"].append(item); continue
         if item is not None and tag == "p":
@@ -159,11 +188,17 @@ def parse(content):
     areas = [{"area": a["area"], "booths": [b for b in a["booths"] if b["items"]]} for a in areas]
     return [a for a in areas if a["booths"]]
 
+def clean_where(w):
+    return re.split(r"\n|\(available", w, flags=re.I)[0].strip(" :")
+
 MONTHS = "january|february|march|april|may|june|july|august|september|october|november|december"
 def dates(content, year):
     text = re.sub(r"<[^>]+>", " ", html.unescape(content))
     m = re.search(rf"({MONTHS})\s+(\d{{1,2}})(?:,?\s*(\d{{4}}))?\s*(?:through|to|until|–|-)\s*({MONTHS})\s+(\d{{1,2}}),?\s*(\d{{4}})", text, re.I)
-    if not m: return None, None
+    if not m:  # "...which begins on August 27." (no end date given)
+        b = re.search(rf"\b(?:begins|starts|kicks off|returns)\s+(?:on\s+)?({MONTHS})\s+(\d{{1,2}})", text, re.I)
+        if not b: return None, None
+        return dt.datetime.strptime(f"{b.group(1)} {b.group(2)} {year}", "%B %d %Y").date().isoformat(), None
     end_y = int(m.group(6)); start_y = int(m.group(3) or end_y)
     f = lambda mo, d, y: dt.datetime.strptime(f"{mo} {d} {y}", "%B %d %Y").date().isoformat()
     s, e = f(m.group(1), m.group(2), start_y), f(m.group(4), m.group(5), end_y)
@@ -208,6 +243,7 @@ def main():
             if best is None:
                 problems.append(f"{key}: no post could be read"); continue
             post, areas, (start, end), ni, nb = best
+            if start and not end: end = f"{year}-{TYPICAL_END[fid]}"  # estimate
             nv = sum(1 for a in areas for b in a["booths"] for i in b["items"] if i.get("vegan"))
             print(f"{key}: {nb} booths, {ni} items, {nv} plant-based, dates {start} to {end}, from {post['link']}")
             if dry:
