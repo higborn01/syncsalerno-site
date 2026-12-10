@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Finds new EPCOT festival menus and saves them for the /epcot-holidays/ page.
+"""Finds new EPCOT festival menus, plus seasonal treats at the other three parks, and saves them for the /epcot-holidays/ page.
 
 Reads WDW News Today's public WordPress API (no sign-in, no keys), looks for
 "Full Menus ... EPCOT International <festival>" posts for this year and next,
@@ -176,7 +176,10 @@ def parse(content):
             booth["items"].append(item); continue
         if item is not None and tag == "p":
             item["desc"] = (item["desc"] + " " + text).strip()
-    # finish items
+    return finish(areas)
+
+def finish(areas, blank_price="price not listed"):
+    """Adds type, veg/vegan tags and descriptions; drops empty booths and areas."""
     for a in areas:
         for b in a["booths"]:
             names = [it["n"] for it in b["items"]]
@@ -184,14 +187,157 @@ def parse(content):
                 d = it.pop("desc", "")
                 it["t"] = kind(it["n"], d)
                 if names.count(it["n"]) > 1:  # same name twice in a booth: tell them apart
-                    it["n"] += " (with alcohol)" if it["t"] == "a" else " (no alcohol)" if it["t"] == "d" else f" ({it['p']})"
+                    it["n"] += " (with alcohol)" if it["t"] == "a" else " (no alcohol)" if it["t"] == "d" else (f" ({it['p']})" if it["p"] else f" ({b['name']})")
                 text = f"{it['n']} {d}" + (f" {b['name']}" if it["t"] == "s" and MEAT.search(b["name"]) else "")  # e.g. flavors at a wing booth
                 if re.search(r"plant[- ]based|\bvegan\b", text, re.I): it["vegan"] = it["veg"] = 1
                 elif not MEAT.search(text) and not GELATIN.search(text): it["veg"] = 1
-                if not it["p"]: it["p"] = "price not listed"
+                if not it["p"]: it["p"] = blank_price
                 if d: it["d"] = d[:200]
     areas = [{"area": a["area"], "booths": [b for b in a["booths"] if b["items"]]} for a in areas]
     return [a for a in areas if a["booths"]]
+
+# ---- Seasonal treats at Magic Kingdom, Hollywood Studios and Animal Kingdom ----
+# Source: WDW News Today's copy of Disney's seasonal foodie guide ("Full List of 2026 Daytime Holiday
+# Food & Drinks Revealed for Walt Disney World"): h2 per park, h3 per restaurant, then
+# "(Available Nov. 8 through Jan. 2) Location: Main Street, U.S.A." and "<b>Name</b>: description".
+PARKS = [("mk", "Magic Kingdom", r"magic kingdom"), ("hs", "Hollywood Studios", r"hollywood studios"),
+         ("ak", "Animal Kingdom", r"animal kingdom")]
+MON = {m[:3]: i + 1 for i, m in enumerate("january february march april may june july august september october november december".split())}
+
+def find_guides(today):
+    after = (today - dt.timedelta(days=150)).isoformat() + "T00:00:00"
+    seen = {}
+    for q in ("full list walt disney world", "full lineup walt disney world", "foodie guide walt disney world"):
+        qs = urllib.parse.urlencode({"search": q, "per_page": 30, "after": after, "_fields": "id,date,modified,link,title"})
+        for p in get_json(f"{API}?{qs}"):
+            t = html.unescape(p["title"]["rendered"]).lower()
+            if (re.search(r"full (list|lineup|guide)|foodie guide", t) and "walt disney world" in t
+                    and not re.search(r"disneyland|party|epcot|festival|springs only|merchandise|novelt|popcorn|bucket|recap|review", t)):
+                seen[p["id"]] = p
+    return sorted(seen.values(), key=lambda p: p["date"])
+
+def season_of(title):
+    t = html.unescape(title)
+    m = re.search(r"(?:full (?:list|lineup|guide) of|foodie guide (?:to|for))\s+(?:the\s+)?(?:20\d\d\s+)?(.*?)\s+(?:food|treats|offerings|menus?|eats|snacks|sweets)\b", t, re.I)
+    label = (m.group(1) if m else "Seasonal").strip()
+    label = re.sub(r"^(daytime|new)\s+", "", label, flags=re.I).strip() or "Seasonal"
+    emoji = next((e for k, e in (("holiday", "🎄"), ("christmas", "🎄"), ("halloween", "🎃"), ("fall", "🍂"), ("valentine", "💘"),
+                                 ("lunar", "🧧"), ("easter", "🐣"), ("spring", "🌷"), ("summer", "☀️"), ("july", "🎆"), ("america", "🎆"))
+                  if k in label.lower()), "✨")
+    return label, re.sub(r"[^a-z0-9]+", "-", label.lower()).strip("-") or "seasonal", emoji
+
+def guess_date(mon, day, posted):
+    """Month/day with no year: the first such date from 60 days before the post on."""
+    d = dt.date(posted.year, MON[mon[:3].lower()], int(day))
+    if d < posted - dt.timedelta(days=60): d = d.replace(year=d.year + 1)
+    return d
+
+def parse_guide(content, posted):
+    p = Blocks(); p.feed(content)
+    parks = {k: [] for k, *_ in PARKS}
+    park = booth = item = None
+    for tag, text, bold, depth in p.out:
+        if tag == "h2":
+            park = next((k for k, _n, pat in PARKS if re.search(pat, text, re.I)), None); booth = item = None; continue
+        if park is None: continue
+        if tag in ("h3", "h4"):
+            booth = {"name": text.strip(), "where": "", "land": "", "items": []}; parks[park].append(booth); item = None; continue
+        if booth is None: continue
+        av = re.search(r"\(available\s+([^)]*)\)", text, re.I)
+        loc = re.search(r"location\s*:\s*([^\n]+)", text, re.I)
+        if av or loc:
+            if av:
+                w = re.split(r";", av.group(1))[0].strip()
+                r = re.match(rf"(?:(now)|({MONTHS[:-1]}|jan|feb|mar|apr|jun|jul|aug|sept?|oct|nov|dec)\w*\.?\s+(\d{{1,2}}))\s+(?:through|to|until|-|–)\s+({MONTHS[:-1]}|jan|feb|mar|apr|jun|jul|aug|sept?|oct|nov|dec)\w*\.?\s+(\d{{1,2}})", w, re.I)
+                if r:
+                    s0 = posted if r.group(1) else guess_date(r.group(2), r.group(3), posted)
+                    e0 = guess_date(r.group(4), r.group(5), s0 - dt.timedelta(days=-60))
+                    if e0 < s0: e0 = e0.replace(year=e0.year + 1)
+                    booth["_s"], booth["_e"] = s0.isoformat(), e0.isoformat()
+                    booth["where"] = f"{s0.strftime('%b')} {s0.day} – {e0.strftime('%b')} {e0.day}"
+            if loc: booth["land"] = re.sub(r"\s+", " ", loc.group(1)).strip()
+            continue
+        b0 = (bold or "").split("\n")[0].strip()
+        if tag in ("p", "li") and b0 and text.startswith(b0) and len(b0) < 120:
+            raw, desc = b0.rstrip(" :"), text[len(b0):].lstrip(" :–-").strip()
+        elif tag == "li":
+            c = text.find(":"); raw, desc = (text[:c], text[c + 1:].strip()) if 0 < c < 90 else (text, "")
+        else:
+            if item is not None and tag == "p": item["desc"] = (item["desc"] + " " + text).strip()
+            continue
+        isnew = bool(re.match(r"\(?new\s*[!:)]", raw, re.I))
+        for mk in re.findall(r"\s*\((?:plant[- ]based|vegan|non-alcoholic|alcoholic)\)", raw, re.I):
+            raw = raw.replace(mk, ""); desc = (desc + " " + mk.strip()).strip()
+        item = {"n": NEW.sub("", raw).strip() if isnew else raw.strip(), "p": "", "desc": desc}
+        if isnew: item["new"] = 1
+        booth["items"].append(item)
+    out = {}
+    for k, booths in parks.items():
+        booths = [b for b in booths if b["items"]]
+        if not booths: continue
+        areas, by_land = [], {}
+        for b in booths:
+            land = b.pop("land") or "Around the park"
+            if land not in by_land: by_land[land] = {"area": land, "booths": []}; areas.append(by_land[land])
+            by_land[land]["booths"].append(b)
+        starts = [b.pop("_s") for b in booths if "_s" in b]; ends = [b.pop("_e") for b in booths if "_e" in b]
+        out[k] = (finish(areas, blank_price=""), min(starts) if starts else None, max(ends) if ends else None)
+    return out
+
+def update_guides(today, dry, only, by_id, changed, problems):
+    try:
+        posts = find_guides(today)
+    except Exception as e:
+        problems.append(f"park guides search: {e}"); return
+    for post in posts:
+        label, slug, emoji = season_of(post["title"]["rendered"])
+        posted = dt.date.fromisoformat(post["date"][:10])
+        try:
+            full = get_json(f"{API}/{post['id']}?_fields=content,modified")
+            found = parse_guide(full["content"]["rendered"], posted)
+        except Exception as e:
+            print(f"guide {post['link']}: could not read: {e}"); continue
+        if not found:
+            print(f"guide {post['link']}: no park sections found, skipped"); continue
+        for k, pname, _ in PARKS:
+            if k not in found: continue
+            areas, start, end = found[k]
+            key = f"{posted.year}-{k}-{slug}"
+            if only and only != key: continue
+            ni = sum(len(b["items"]) for a in areas for b in a["booths"])
+            nv = sum(1 for a in areas for b in a["booths"] for i in b["items"] if i.get("vegan"))
+            print(f"{key}: {pname} {label}, {ni} items, {nv} plant-based, dates {start} to {end}, from {post['link']}")
+            if dry:
+                show_dry(areas); continue
+            path = os.path.join(OUT, key + ".json")
+            old = json.load(open(path)) if os.path.exists(path) else None
+            if old and (old.get("locked") or old.get("sourceModified") == post["modified"]):
+                print(f"{key}: no change"); continue
+            if not start or not end:
+                problems.append(f"{key}: no dates found, not saved"); continue
+            if end < today.isoformat():
+                print(f"{key}: already over, not added"); continue
+            if ni < 3:
+                print(f"{key}: only {ni} items, skipped"); continue
+            data = {"id": key, "park": k, "kind": "seasonal", "name": f"{label} treats", "title": f"{pname} {label} Eats",
+                    "year": posted.year, "start": start, "end": end, "emoji": emoji, "key": f"disneyEats{key}",
+                    "source": f"Disney's foodie guide as posted by WDW News Today ({post['date'][:10]}), read by script",
+                    "sourceLink": post["link"], "sourceModified": post["modified"],
+                    "vegNote": "Vegetarian = no meat or fish words in the menu text (a program's guess, not Disney's label).",
+                    "areas": areas}
+            with open(path, "w") as f: json.dump(data, f, ensure_ascii=False, indent=0)
+            by_id[key] = {"id": key, "park": k, "name": data["name"], "year": posted.year, "start": start, "end": end,
+                          "emoji": emoji, "file": key + ".json"}
+            changed.append(key)
+
+def show_dry(areas):
+    for a in areas:
+        print(" ##", a["area"])
+        for b in a["booths"]:
+            print("   *", b["name"], "|", b["where"], "| NEW" if b.get("isNew") else "")
+            for i in b["items"]:
+                flags = "".join(k for k in ("new", "veg", "vegan") if i.get(k))
+                print(f"      - [{i['t']}] {i['n']} | {i['p']} | {flags}")
 
 def clean_where(w):
     return re.split(r"\n|\(available", w, flags=re.I)[0].strip(" :")
@@ -252,14 +398,7 @@ def main():
             nv = sum(1 for a in areas for b in a["booths"] for i in b["items"] if i.get("vegan"))
             print(f"{key}: {nb} booths, {ni} items, {nv} plant-based, dates {start} to {end}, from {post['link']}")
             if dry:
-                for a in areas:
-                    print(" ##", a["area"])
-                    for b in a["booths"]:
-                        print("   *", b["name"], "|", b["where"], "| NEW" if b.get("isNew") else "")
-                        for i in b["items"]:
-                            flags = "".join(k for k in ("new", "veg", "vegan") if i.get(k))
-                            print(f"      - [{i['t']}] {i['n']} | {i['p']} | {flags}")
-                continue
+                show_dry(areas); continue
             if end and end < today.isoformat():
                 print(f"{key}: festival already over, not added"); continue
             if nb < MIN_BOOTHS or ni < MIN_ITEMS or not start:
@@ -270,8 +409,9 @@ def main():
                     "vegNote": "Vegan = marked plant-based in the published menus. Vegetarian = no meat or fish words in the menu text (a program's guess, not Disney's label).",
                     "areas": areas}
             with open(path, "w") as f: json.dump(data, f, ensure_ascii=False, indent=0)
-            by_id[key] = {"id": key, "name": name, "year": year, "start": start, "end": end, "emoji": emoji, "file": key + ".json"}
+            by_id[key] = {"id": key, "park": "epcot", "name": name, "year": year, "start": start, "end": end, "emoji": emoji, "file": key + ".json"}
             changed.append(key)
+    update_guides(today, dry, only, by_id, changed, problems)
     if not dry:
         index["festivals"] = sorted(by_id.values(), key=lambda f: f["start"])
         index["checked"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
