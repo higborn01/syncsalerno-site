@@ -1,0 +1,138 @@
+{
+"id": "2026-mk-holiday",
+"park": "mk",
+"kind": "seasonal",
+"name": "Holiday treats",
+"title": "Magic Kingdom Holiday Eats",
+"year": 2026,
+"start": "2026-11-01",
+"end": "2027-01-02",
+"emoji": "🎄",
+"key": "disneyEats2026-mk-holiday",
+"source": "Disney's foodie guide as posted by WDW News Today (2026-10-26), read by script",
+"sourceLink": "https://wdwnt.com/2026/10/full-list-of-2026-daytime-holiday-food-drinks-revealed-for-walt-disney-world/",
+"sourceModified": "2026-10-26T10:37:22",
+"vegNote": "Vegetarian = no meat or fish words in the menu text (a program's guess, not Disney's label).",
+"areas": [
+{
+"area": "Main Street, U.S.A.",
+"booths": [
+{
+"name": "Plaza Ice Cream Parlor",
+"where": "Nov 8 – Jan 2",
+"items": [
+{
+"n": "Gingerbread Milkshake",
+"p": "",
+"t": "w",
+"veg": 1,
+"d": "Vanilla milkshake, gingerbread syrup, whipped cream, gingersnap crumbs, and a chocolate gingerbread man"
+}
+]
+},
+{
+"name": "The Plaza Restaurant",
+"where": "Nov 1 – Jan 2",
+"items": [
+{
+"n": "Classic Reuben Sandwich",
+"p": "",
+"new": 1,
+"t": "s",
+"d": "Sauerkraut, Swiss cheese, thousand island dressing, and griddled rye"
+},
+{
+"n": "Santa’s Floridian Pulled Pork Sandwich",
+"p": "",
+"t": "s",
+"d": "Shredded cabbage, roasted pineapple chutney, sweet-and-spicy barbecue sauce, and griddled bun"
+},
+{
+"n": "Merry Berry Cosmopolitan",
+"p": "",
+"t": "a",
+"veg": 1,
+"d": "Grainger’s Deluxe Organic Vanilla Vodka, Cointreau Liqueur, and cranberry and lime juices garnished with a sugar rim"
+},
+{
+"n": "Red Velvet Cheesecake",
+"p": "",
+"new": 1,
+"t": "w",
+"veg": 1,
+"d": "Red velvet cake topped with vanilla swirl cheesecake"
+}
+]
+}
+]
+},
+{
+"area": "Tomorrowland",
+"booths": [
+{
+"name": "Auntie Gravity’s Galactic Goodies",
+"where": "Nov 8 – Jan 2",
+"items": [
+{
+"n": "Cherry Cordial Cold Brew",
+"p": "",
+"t": "d",
+"veg": 1,
+"d": "Joffrey’s Cold Brew Coffee topped with cherry whipped cream, chocolate sauce, and chocolate curls"
+}
+]
+}
+]
+},
+{
+"area": "Liberty Square",
+"booths": [
+{
+"name": "Columbia Harbour House",
+"where": "Nov 8 – Jan 2",
+"items": [
+{
+"n": "Gingerbread Cake",
+"p": "",
+"t": "w",
+"veg": 1,
+"d": "Tree-shaped gingerbread chiffon cake with cream cheese frosting, whipped dulce de leche panna cotta, crispy pearls, and a chocolate piece"
+}
+]
+},
+{
+"name": "Liberty Square Market",
+"where": "Nov 8 – Jan 2",
+"items": [
+{
+"n": "Mickey Whoopie Pie",
+"p": "",
+"t": "w",
+"vegan": 1,
+"veg": 1,
+"d": "Flourless chocolate cake sandwiched with marshmallow-mint buttercream (Plant-based)"
+}
+]
+}
+]
+},
+{
+"area": "Adventureland",
+"booths": [
+{
+"name": "Aloha Isle",
+"where": "Nov 8 – Dec 25",
+"items": [
+{
+"n": "Santa Surf Shack Float",
+"p": "",
+"t": "w",
+"veg": 1,
+"d": "Minute Maid Passion Fruit Orange Guava Juice, coconut soft-serve, and a spiced pineapple pop"
+}
+]
+}
+]
+}
+]
+}

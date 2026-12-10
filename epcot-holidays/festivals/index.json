@@ -1,6 +1,36 @@
 {
  "festivals": [
   {
+   "id": "2026-mk-holiday",
+   "park": "mk",
+   "name": "Holiday treats",
+   "year": 2026,
+   "start": "2026-11-01",
+   "end": "2027-01-02",
+   "emoji": "🎄",
+   "file": "2026-mk-holiday.json"
+  },
+  {
+   "id": "2026-ak-holiday",
+   "park": "ak",
+   "name": "Holiday treats",
+   "year": 2026,
+   "start": "2026-11-06",
+   "end": "2027-01-03",
+   "emoji": "🎄",
+   "file": "2026-ak-holiday.json"
+  },
+  {
+   "id": "2026-hs-holiday",
+   "park": "hs",
+   "name": "Holiday treats",
+   "year": 2026,
+   "start": "2026-11-07",
+   "end": "2027-01-31",
+   "emoji": "🎄",
+   "file": "2026-hs-holiday.json"
+  },
+  {
    "id": "2026-holidays",
    "name": "Festival of the Holidays",
    "year": 2026,

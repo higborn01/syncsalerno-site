@@ -1,0 +1,127 @@
+{
+"id": "2026-hs-holiday",
+"park": "hs",
+"kind": "seasonal",
+"name": "Holiday treats",
+"title": "Hollywood Studios Holiday Eats",
+"year": 2026,
+"start": "2026-11-07",
+"end": "2027-01-31",
+"emoji": "🎄",
+"key": "disneyEats2026-hs-holiday",
+"source": "Disney's foodie guide as posted by WDW News Today (2026-10-26), read by script",
+"sourceLink": "https://wdwnt.com/2026/10/full-list-of-2026-daytime-holiday-food-drinks-revealed-for-walt-disney-world/",
+"sourceModified": "2026-10-26T10:37:22",
+"vegNote": "Vegetarian = no meat or fish words in the menu text (a program's guess, not Disney's label).",
+"areas": [
+{
+"area": "Hollywood Boulevard",
+"booths": [
+{
+"name": "The Trolley Car Café",
+"where": "Nov 7 – Jan 5",
+"items": [
+{
+"n": "Mickey Gingerbread Cookie",
+"p": "",
+"t": "w",
+"veg": 1,
+"d": "Soft gingerbread cookie with white chocolate Mickey details"
+}
+]
+}
+]
+},
+{
+"area": "Sunset Boulevard",
+"booths": [
+{
+"name": "Rosie’s All-American Café",
+"where": "Nov 7 – Jan 5",
+"items": [
+{
+"n": "Coquito Wreath Cupcake",
+"p": "",
+"t": "w",
+"veg": 1,
+"d": "Coquito custard-filled vanilla cupcake topped with coquito buttercream, chocolate bow, gold crispy pearls, and rainbow sprinkles"
+}
+]
+}
+]
+},
+{
+"area": "Commissary Lane",
+"booths": [
+{
+"name": "ABC Commissary",
+"where": "Nov 7 – Jan 5",
+"items": [
+{
+"n": "Linzer Cookie Mousse Torte",
+"p": "",
+"t": "w",
+"veg": 1,
+"d": "Layers of hazelnut cake, raspberry-blackcurrant mousse, raspberry jam, and sweet snow-dusted Linzer cookie"
+}
+]
+}
+]
+},
+{
+"area": "Echo Lake",
+"booths": [
+{
+"name": "Backlot Express",
+"where": "Nov 7 – Jan 5",
+"items": [
+{
+"n": "Life Day Wookiee Cookie",
+"p": "",
+"new": 1,
+"t": "w",
+"veg": 1,
+"d": "Two oatmeal cookies with cassis eggnog buttercream garnished with a milk chocolate coin"
+}
+]
+}
+]
+},
+{
+"area": "Toy Story Land",
+"booths": [
+{
+"name": "Woody’s Lunch Box",
+"where": "Nov 7 – Jan 31",
+"items": [
+{
+"n": "Hot Cocoa Lunch Box Tart",
+"p": "",
+"t": "w",
+"d": "Chocolate fudge filling, hot cocoa-marshmallow fondant, and mini marshmallows"
+}
+]
+}
+]
+},
+{
+"area": "Star Wars: Galaxy’s Edge",
+"booths": [
+{
+"name": "Milk Stand",
+"where": "Nov 7 – Jan 5",
+"items": [
+{
+"n": "Life Day Wookiee Cookie",
+"p": "",
+"new": 1,
+"t": "w",
+"veg": 1,
+"d": "Two oatmeal cookies with cassis eggnog buttercream garnished with a milk chocolate garnish"
+}
+]
+}
+]
+}
+]
+}

@@ -1,0 +1,218 @@
+{
+"id": "2026-ak-holiday",
+"park": "ak",
+"kind": "seasonal",
+"name": "Holiday treats",
+"title": "Animal Kingdom Holiday Eats",
+"year": 2026,
+"start": "2026-11-06",
+"end": "2027-01-03",
+"emoji": "🎄",
+"key": "disneyEats2026-ak-holiday",
+"source": "Disney's foodie guide as posted by WDW News Today (2026-10-26), read by script",
+"sourceLink": "https://wdwnt.com/2026/10/full-list-of-2026-daytime-holiday-food-drinks-revealed-for-walt-disney-world/",
+"sourceModified": "2026-10-26T10:37:22",
+"vegNote": "Vegetarian = no meat or fish words in the menu text (a program's guess, not Disney's label).",
+"areas": [
+{
+"area": "Discovery Island",
+"booths": [
+{
+"name": "Terra Treats",
+"where": "Nov 6 – Jan 3",
+"items": [
+{
+"n": "Festive Cookie Dough Brownie Ice Cream Sandwich",
+"p": "",
+"new": 1,
+"t": "w",
+"veg": 1,
+"d": "Cookie dough with holiday sprinkles layered with vanilla ice cream and fudgy brownie"
+},
+{
+"n": "Reindeer Sundae",
+"p": "",
+"new": 1,
+"t": "w",
+"veg": 1,
+"d": "Dulce de leche ice cream, espresso caramel, coffee-coconut streusel, coconut cake, chocolate antlers, and M&M’S Milk Chocolate Candy"
+}
+]
+},
+{
+"name": "Flame Tree Barbecue",
+"where": "Nov 6 – Jan 3",
+"items": [
+{
+"n": "Gingerbread Cheesecake Pop",
+"p": "",
+"new": 1,
+"t": "w",
+"veg": 1,
+"d": "Gingerbread cheesecake mousse, spiced graham cracker, and milk chocolate"
+}
+]
+},
+{
+"name": "Creature Comforts",
+"where": "Nov 6 – Jan 3",
+"items": [
+{
+"n": "Festive Chocolate Chip Cookie",
+"p": "",
+"new": 1,
+"t": "w",
+"veg": 1,
+"d": "Chocolate chip cookie with holiday sprinkles"
+},
+{
+"n": "Snowflake Cinnamon Roll",
+"p": "",
+"new": 1,
+"t": "w",
+"veg": 1,
+"d": "With blue icing and snowflake sprinkles"
+}
+]
+},
+{
+"name": "Isle of Java",
+"where": "Nov 6 – Jan 3",
+"items": [
+{
+"n": "Snowflake Cinnamon Roll",
+"p": "",
+"new": 1,
+"t": "w",
+"veg": 1,
+"d": "With blue icing and snowflake sprinkles"
+},
+{
+"n": "Festive Chocolate Twist",
+"p": "",
+"new": 1,
+"t": "w",
+"veg": 1,
+"d": "Chocolate twist with red and white chocolate stripes"
+}
+]
+}
+]
+},
+{
+"area": "Africa",
+"booths": [
+{
+"name": "Kusafiri Coffee Shop & Bakery",
+"where": "Nov 6 – Jan 3",
+"items": [
+{
+"n": "Festive Chocolate Twist",
+"p": "",
+"new": 1,
+"t": "w",
+"veg": 1,
+"d": "Chocolate twist with red and white chocolate stripes"
+}
+]
+}
+]
+},
+{
+"area": "Near Theater in the Wild",
+"booths": [
+{
+"name": "Santa’s Holiday Grove",
+"where": "Nov 13 – Jan 3",
+"items": [
+{
+"n": "Peppermint-Chocolate Cookie Dough Brownie Ice Cream Sandwich",
+"p": "",
+"new": 1,
+"t": "w",
+"veg": 1,
+"d": "Double-chocolate peppermint cookie dough layered with vanilla ice cream and fudgy brownie"
+},
+{
+"n": "Jalapeño-Cheddar Pretzel",
+"p": "",
+"new": 1,
+"t": "s",
+"veg": 1
+},
+{
+"n": "Chilled Mulled Wine",
+"p": "",
+"new": 1,
+"t": "a",
+"veg": 1,
+"d": "Chilled Cabernet Sauvignon mulled with fresh orange, star anise, cinnamon, and cloves"
+},
+{
+"n": "Pistachio Cookie",
+"p": "",
+"new": 1,
+"t": "w",
+"veg": 1,
+"d": "White chocolate chip cookie with Sicilian pistachios, dried cranberries, and candied orange"
+},
+{
+"n": "Santa Hat Croissant",
+"p": "",
+"new": 1,
+"t": "s",
+"veg": 1,
+"d": "Croissant filled with hazelnut spread dipped in white chocolate"
+},
+{
+"n": "Festive Chocolate Chip Cookie",
+"p": "",
+"new": 1,
+"t": "w",
+"veg": 1,
+"d": "Chocolate chip cookie with holiday sprinkles"
+},
+{
+"n": "Mixed Berry Focaccia",
+"p": "",
+"new": 1,
+"t": "s",
+"veg": 1,
+"d": "Blackberry, blueberry, and raspberry compote focaccia with lemon icing"
+},
+{
+"n": "Chocolate-dipped Mickey Gingerbread",
+"p": "",
+"t": "w",
+"veg": 1,
+"d": "Mickey gingerbread cookie dipped in chocolate"
+},
+{
+"n": "Pan de Jamon",
+"p": "",
+"new": 1,
+"t": "s",
+"d": "Smoked ham, olive, and orange raisin bread roll"
+},
+{
+"n": "Chocolate Tree Croissant",
+"p": "",
+"new": 1,
+"t": "w",
+"veg": 1,
+"d": "Croissant filled with hazelnut spread dipped in white chocolate"
+},
+{
+"n": "Cookie Butter Milkshake",
+"p": "",
+"new": 1,
+"t": "w",
+"veg": 1,
+"d": "Topped with whipped cream, caramel, and a chocolate-dipped cookie"
+}
+]
+}
+]
+}
+]
+}
