@@ -92,7 +92,7 @@ def kind(name, desc):
     text = f"{name} {desc}"
     shake = re.search(r"\b(milkshake|shake|float|sundae)\b", name, re.I)
     if re.search(r"non-?alcoholic", text, re.I): return "w" if shake else "d"
-    if ALC.search(name) or (ALC.search(desc) and not SWEET.search(name)): return "a"
+    if ALC.search(name) or (ALC.search(desc) and (DRINK.search(name) or not SWEET.search(name))): return "a"
     if shake and not ALC.search(name): return "w"
     if DRINK.search(name) and not SWEET.search(name): return "d"
     if SWEET.search(name): return "w"
@@ -119,7 +119,8 @@ def parse(content):
                 is_booth, where = True, loc.group("w").strip()
             elif booth and not booth["items"]:
                 booth["where"] = loc.group("w").strip(); continue
-        elif tag in ("p", "h3") and bold and bold.strip() == text.strip() and not re.search(PRICE, text) and len(text) < 120:
+        elif (tag in ("p", "h3") and bold and bold.strip() == text.strip() and not re.search(PRICE, text)
+              and len(text) < 90 and not text[:1].islower()):
             bname, where, is_booth = text, "", True
         if is_booth:
             if area is None: new_area("Around the park")
@@ -143,8 +144,12 @@ def parse(content):
     # finish items
     for a in areas:
         for b in a["booths"]:
+            names = [it["n"] for it in b["items"]]
             for it in b["items"]:
                 d = it.pop("desc", "")
+                if names.count(it["n"]) > 1:  # same name twice in a booth: tell them apart
+                    extra = re.sub(r"\s*\((?:non-?alcoholic|plant-based)\)\s*", "", d, flags=re.I).strip()
+                    it["n"] += f" ({extra[:45]})" if extra else (" (no alcohol)" if re.search("non-?alcoholic", d, re.I) else f" ({it['p']})")
                 it["t"] = kind(it["n"], d)
                 text = f"{it['n']} {d}"
                 if re.search(r"plant[- ]based|\bvegan\b", text, re.I): it["vegan"] = it["veg"] = 1
