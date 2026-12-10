@@ -259,7 +259,7 @@ def parse_guide(content, posted):
                 r = re.match(rf"(?:(now)|({MONTHS[:-1]}|jan|feb|mar|apr|jun|jul|aug|sept?|oct|nov|dec)\w*\.?\s+(\d{{1,2}}))\s+(?:through|to|until|-|–)\s+({MONTHS[:-1]}|jan|feb|mar|apr|jun|jul|aug|sept?|oct|nov|dec)\w*\.?\s+(\d{{1,2}})", w, re.I)
                 if r:
                     s0 = posted if r.group(1) else guess_date(r.group(2), r.group(3), posted)
-                    e0 = guess_date(r.group(4), r.group(5), s0 - dt.timedelta(days=-60))
+                    e0 = dt.date(s0.year, MON[r.group(4)[:3].lower()], int(r.group(5)))
                     if e0 < s0: e0 = e0.replace(year=e0.year + 1)
                     booth["_s"], booth["_e"] = s0.isoformat(), e0.isoformat()
                     booth["where"] = f"{s0.strftime('%b')} {s0.day} – {e0.strftime('%b')} {e0.day}"
