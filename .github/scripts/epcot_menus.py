@@ -86,10 +86,10 @@ class Blocks(HTMLParser):
 PRICE = r"\$\d+(?:\.\d{1,2})?"
 ITEM = re.compile(rf"^(?P<name>.+?)\s*(?:[-–—:]\s*)?(?P<price>{PRICE}(?:\s*(?:to|-|–|/)\s*{PRICE})?)\s*$")
 NEW = re.compile(r"^\(?new!?\)?\s*[:!-]?\s*", re.I)
-ALC = re.compile(r"\b(beer|ale|ipa|lager|pilsner|stout|porter|cider|perry|wine|ros[eé]|prosecco|champagne|cava|cr[eé]mant|moscato|riesling|sangria|margarita|martini|mule|cocktail|liqueur|vodka|tequila|mezcal|whisk(e)?y|bourbon|rum|gin|sake|soju|sh[oō]ch[uū]|schnapps|moonshine|spirited|mimosa|spritz|sour|punch with|flight|gl[uü]hwein|vin chaud|lambrusco|hefeweizen|weissbier|kristallweissbier|draft|brew(ing|ery)|aglianico|greco|tufo|amaro|limoncello|aperol|bellini|daiquiri|mojito|old fashioned|negroni)\b", re.I)
+ALC = re.compile(r"\b(beer|ale|ipa|lager|pilsner|stout|porter|cider|perry|wine|ros[eé]|prosecco|champagne|cava|cr[eé]mant|moscato|riesling|sangria|margarita|martini|mule|cocktail|liqueur|vodka|tequila|mezcal|whisk(e)?y|bourbon|rum|gin|sake|soju|sh[oō]ch[uū]|schnapps|moonshine|spirited|mimosa|spritz|sour|punch with|flight|gl[uü]hwein|vin chaud|lambrusco|hefeweizen|weissbier|kristallweissbier|draft|brew(ing|ery)|aglianico|greco|tufo|amaro|limoncello|aperol|bellini|daiquiri|mojito|old fashioned|negroni|cabernet|sauvignon|pinot|chardonnay|merlot|zinfandel|malbec|syrah|shiraz|grenache|tempranillo|godello|albari[nñ]o|verdejo|assyrtiko|falanghina|gew[uü]rztraminer|blanc|noir|gris|grigio|brut|sparkling|seltzer|sherry|port|madeira|vinho|cava|mead|codder)\b", re.I)
 DRINK = re.compile(r"\b(cocoa|coffee|latte|espresso|tea|milkshake|shake|soda|float|lemonade|juice|smoothie|slush(y|ie)?|refresher|punch|horchata|chai|cold brew|frapp|cider|eggnog|ponche|drink|water|boba)\b", re.I)
-SWEET = re.compile(r"\b(cookie|cake|cheesecake|cupcake|brownie|blondie|churro|macaron|doughnut|donut|pie|tart|mousse|bar|pudding|fudge|candy|bark|chocolate|sundae|ice cream|gelato|soft-serve|sorbet|whip|cannoli|bolle|baklava|cobbler|truffle|nonpareils|crumb|strudel|rugelach|biscotto|biscotti|shortbread|bun|bao|beignet|cr[eê]pe|waffle|scone|eclair|[eé]clair|parfait|panna cotta|tiramisu|flan|tres leches|trifle|meringue|praline|glazed (pecans|cashews|almonds|nuts)|marshmallow|caramel|cinnamon roll|sweet roll|chocottone|panettone|stollen|kouign|madeleine|lamington|brigadeiro|halwa|kulfi)\b", re.I)
-MEAT = re.compile(r"\b(beef|steak|brisket|veal|pork|ham|bacon|pancetta|prosciutto|salami|pepperoni|chorizo|sausage|bratwurst|wurst|hot dog|kielbasa|carnitas|barbacoa|birria|lech[oó]n|char siu|kalua|kālua|lamb|mutton|goat|venison|bison|chicken|turkey|duck|goose|quail|poulet|pollo|meat|meatball|short rib|oxtail|pastrami|corned|reuben|jam[oó]n|fish|salmon|saumon|tuna|cod|corvina|grouper|snapper|halibut|mahi|trout|tilapia|anchov\w*|sardine|shrimp|prawn|lobster|crab|krab|scallop|clam|mussel|oyster|octopus|calamari|squid|eel|caviar|roe|dashi|bonito|gelatin|lard|escargot|foie gras|gravy|poutine|bone marrow)(?:e?s)?\b", re.I)
+SWEET = re.compile(r"\b(cookie|cake|cheesecake|cupcake|brownie|blondie|churro|macaron|doughnut|donut|pie|tart|mousse|bar|pudding|fudge|candy|bark|chocolate|sundae|ice cream|gelato|soft-serve|sorbet|whip|cannoli|bolle|baklava|cobbler|truffle|nonpareils|crumb|strudel|rugelach|biscotto|biscotti|shortbread|bun|bao|beignet|cr[eê]pe|waffle|scone|eclair|[eé]clair|parfait|panna cotta|tiramisu|flan|tres leches|trifle|meringue|praline|glazed (pecans|cashews|almonds|nuts)|marshmallow|caramel|cinnamon roll|sweet roll|chocottone|panettone|stollen|kouign|madeleine|lamington|brigadeiro|halwa|kulfi|torte|buckle|crumble|bolle)\b", re.I)
+MEAT = re.compile(r"\b(beef|steak|brisket|veal|pork|ham|bacon|pancetta|prosciutto|salami|pepperoni|chorizo|sausage|bratwurst|wurst|hot dog|kielbasa|carnitas|barbacoa|birria|lech[oó]n|char siu|kalua|kālua|lamb|mutton|goat|venison|bison|chicken|turkey|duck|goose|quail|poulet|pollo|meat|meatball|short rib|oxtail|pastrami|corned|reuben|jam[oó]n|jambon|fish|seafood|swine|wings?|salmon|saumon|tuna|cod|corvina|grouper|snapper|halibut|mahi|trout|tilapia|anchov\w*|sardine|shrimp|prawn|lobster|crab|krab|scallop|clam|mussel|oyster|octopus|calamari|squid|eel|caviar|roe|dashi|bonito|gelatin|lard|escargot|foie gras|gravy|poutine|bone marrow)(?:e?s)?\b", re.I)
 GELATIN = re.compile(r"\b(marshmallows?|mallows?|gumm(y|ies)|jell-?o)\b", re.I)
 
 def price_of(s):
@@ -101,6 +101,7 @@ def kind(name, desc):
     text = f"{name} {desc}"
     shake = re.search(r"\b(milkshake|shake|float|sundae)\b", name, re.I)
     if re.search(r"non-?alcoholic", text, re.I): return "w" if shake else "d"
+    if re.search(r"\b(fries|fry)\b", name, re.I): return "s"
     food_desc = re.match(r"^(with|served|topped|in a|on a|featuring)\b", desc, re.I) or MEAT.search(text) or SWEET.search(name)
     if ALC.search(name) or (ALC.search(desc) and (DRINK.search(name) or not food_desc)): return "a"
     if shake and not ALC.search(name): return "w"
@@ -161,8 +162,12 @@ def parse(content):
             if li_only:
                 c = raw.find(":")
                 if 0 < c < 90: raw, desc0 = raw[:c].strip(), raw[c + 1:].strip()
+                else:  # "Wiener Schnitzel with breaded veal cutlet ..." -> name + description
+                    w = re.search(r"\s(with|featuring|paired with|on a|served)\s", raw)
+                    if w and w.start() > 3: raw, desc0 = raw[:w.start()].strip(), raw[w.start():].strip()
             marks = re.findall(r"\((?:non-?alcoholic|plant-based|vegan)\)", raw, re.I)
-            raw = re.sub(r"\s*\((?:non-?alcoholic|plant-based|vegan)\)", "", raw, flags=re.I).strip()
+            raw = re.sub(r"\s*\((?:non-?alcoholic|plant-based|vegan|introduced[^)]*)\)", "", raw, flags=re.I).strip()
+            desc0 = re.sub(r"\s*\(introduced[^)]*\)", "", desc0, flags=re.I).strip()
             desc0 = " ".join([desc0] + marks + ([f"({label})"] if label and depth > 1 else [])).strip()
             isnew = bool(NEW.match(raw)) and raw.lower().startswith("new")
             name = NEW.sub("", raw).strip() if isnew else raw
@@ -180,7 +185,7 @@ def parse(content):
                 it["t"] = kind(it["n"], d)
                 if names.count(it["n"]) > 1:  # same name twice in a booth: tell them apart
                     it["n"] += " (with alcohol)" if it["t"] == "a" else " (no alcohol)" if it["t"] == "d" else f" ({it['p']})"
-                text = f"{it['n']} {d}"
+                text = f"{it['n']} {d}" + (f" {b['name']}" if MEAT.search(b["name"]) else "")
                 if re.search(r"plant[- ]based|\bvegan\b", text, re.I): it["vegan"] = it["veg"] = 1
                 elif not MEAT.search(text) and not GELATIN.search(text): it["veg"] = 1
                 if not it["p"]: it["p"] = "price not listed"
