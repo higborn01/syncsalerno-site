@@ -434,6 +434,8 @@ def update_bgt(today, dry, only, by_id, changed, problems):
     if not start: print("busch gardens: no Christmas Town dates on the page (season over or not posted yet), left alone"); return
     key = f"{start[:4]}-bgt-christmas-town"
     if only and only != key: return
+    if dry and not ni:  # show the raw markup so the reader can be fixed
+        i = page.find("Savory Sleigh"); print("page bytes", len(page), "| sample:", repr(page[max(0, i - 1500):i + 2500]) if i >= 0 else "menu text not in page HTML")
     if dry: show_dry(areas); return
     if ni < 10: problems.append(f"{key}: only {ni} items read, not saved"); return
     if end < today.isoformat(): print(f"{key}: already over, not added"); return
