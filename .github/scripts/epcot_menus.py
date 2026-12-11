@@ -398,8 +398,48 @@ def bgt_cards(node, out):
     for k in kids:
         if isinstance(k, dict): bgt_cards(k, out)
 
+class MenuCards(HTMLParser):
+    """Reads Busch Gardens' event-menu cards: <p class="...menu-title">, "...item-overline" (category),
+    "...item-title" / "...item-subtext" (item and its description); any other <p> before the first
+    category is the stand's location."""
+    def __init__(self):
+        super().__init__(); self.booths = []; self.cls = None; self.buf = None; self.text = []; self.skip = 0
+    def handle_starttag(self, tag, a):
+        if tag in ("script", "style", "noscript"): self.skip += 1
+        if tag == "p":
+            c = dict(a).get("class") or ""; self.cls = c if "event-menu-module" in c else None; self.buf = []
+    def handle_endtag(self, tag):
+        if tag in ("script", "style", "noscript"): self.skip = max(0, self.skip - 1)
+        if tag != "p" or self.buf is None: return
+        t = re.sub(r"\s+", " ", html.unescape("".join(self.buf))).strip(); c = self.cls or ""; self.buf = None
+        if not t or not c: return
+        if c.endswith("menu-title"): self.booths.append({"name": t, "where": "", "items": [], "_cat": "?", "_go": False})
+        elif not self.booths: return
+        else:
+            b = self.booths[-1]
+            if "overline" in c:
+                k = t.lower()
+                if k in CATS: b["_cat"], b["_go"] = CATS[k], True
+                elif not b["_go"]: b["where"] = (b["where"] + " " + t).strip()
+            elif c.endswith("item-title"):
+                if not b["_go"]: b["where"] = (b["where"] + " " + t).strip()
+                elif b["_cat"] and not SKIP_ITEM.match(t): b["items"].append({"n": t, "p": "", "desc": "", "_t": b["_cat"]})
+                else: b["items"].append(None)  # placeholder so a skipped item's text isn't glued to the one before
+            elif c.endswith("item-subtext") and b["items"] and b["items"][-1]:
+                b["items"][-1]["desc"] = (b["items"][-1]["desc"] + " " + t).strip()
+            elif not b["_go"]: b["where"] = (b["where"] + " " + t).strip()
+    def handle_data(self, d):
+        if self.skip: return
+        self.text.append(d)
+        if self.buf is not None: self.buf.append(d)
+
 def parse_bgt(page):
-    t = Tree(); t.feed(page); booths = []; bgt_cards(t.root, booths)
+    t = MenuCards(); t.feed(page); booths = []
+    for b in t.booths:
+        b["items"] = [i for i in b["items"] if i]; b.pop("_cat"); b.pop("_go")
+        if b["items"]: booths.append(b)
+    if not booths:  # older layout guess: plain paragraphs in nested boxes
+        t2 = Tree(); t2.feed(page); bgt_cards(t2.root, booths)
     for b in booths:  # "Cabin 1 – Savory Sleigh" -> name "Savory Sleigh", where "Cabin 1"
         m = re.match(r"(cabin\s*\d+)\s*[–—-]\s*(.+)", b["name"], re.I)
         if m: b["name"], b["where"] = m.group(2).strip(), (m.group(1).title() + (" · " + b["where"] if b["where"] else ""))
