@@ -66,6 +66,7 @@ footer button{margin-top:10px;background:none;border:1px solid var(--line);color
     <button class="chip" data-p="mk">Magic Kingdom</button>
     <button class="chip" data-p="hs">Hollywood Studios</button>
     <button class="chip" data-p="ak">Animal Kingdom</button>
+    <button class="chip" data-p="bgt">Busch Gardens</button>
   </div>
   <select id="pick" hidden aria-label="Festival"></select>
   <div class="bar"><i id="bar"></i></div>
@@ -116,7 +117,7 @@ function keep(it,booth,q){
 }
 function render(){
   const q=$("q").value.trim().toLowerCase(); let html="", shown=0;
-  if(F&&today()>F.end)html+=F.kind==="seasonal"?`<div class="note">These treats ended ${nice(F.end)}. The park's next seasonal list shows up here once Disney posts it.</div>`:`<div class="note">This festival ended ${nice(F.end)}. The next festival's menus show up here once they're posted.</div>`;
+  if(F&&today()>F.end)html+=F.kind==="seasonal"?`<div class="note">These treats ended ${nice(F.end)}. The park's next seasonal list shows up here once it's posted.</div>`:`<div class="note">This festival ended ${nice(F.end)}. The next festival's menus show up here once they're posted.</div>`;
   else if(F&&today()<F.start)html+=`<div class="note">Starts ${nice(F.start)}. Menus can still change before then.</div>`;
   for(const a of AREAS){
     let ah="";
@@ -143,7 +144,7 @@ function show(fest,data,checked){
   st=JSON.parse(localStorage.getItem(KEY)||'{"done":{},"must":{},"closed":{}}');
   $("title").textContent=data.title?(data.emoji||"✨")+" "+data.title:(data.emoji||"🎡")+" Epcot "+data.name.replace(/^Festival of the /,"").replace(/ Festival$/,"").replace(/^Holidays$/,"Holiday")+" Eats";
   $("sub").textContent=`${data.name} · ${nice(data.start)} – ${nice(data.end)}, ${data.end.slice(0,4)}`;
-  $("srcnote").textContent=`Menus: ${data.source}.${checked?" Checked for new menus "+nice(checked)+".":""} ${data.kind==="seasonal"?" Disney's list has no prices.":" Prices can change in the park."}`;
+  $("srcnote").textContent=`Menus: ${data.source}.${checked?" Checked for new menus "+nice(checked)+".":""} ${data.kind==="seasonal"?" The park's list has no prices.":" Prices can change in the park."}`;
   $("vegnote").textContent=data.vegNote?data.vegNote.replace(/^Vegan = [^.]*\.\s*/,""):"";
   document.title=$("title").textContent.slice(2).trim();
   render();
@@ -166,7 +167,7 @@ async function load(idOverride){
   document.querySelectorAll("#parks .chip").forEach(x=>x.classList.toggle("on",x.dataset.p===PARK));
   const list=index.festivals.filter(f=>(f.park||"epcot")===PARK), pk=$("pick");
   if(!list.length){pk.hidden=true;F=null;AREAS=[];const nm=document.querySelector(`#parks [data-p="${PARK}"]`).textContent;
-    $("title").textContent=nm+" Eats";$("sub").textContent="No seasonal treats list for this park yet. It shows up here once Disney posts one.";
+    $("title").textContent=nm+" Eats";$("sub").textContent="No seasonal treats list for this park yet. It shows up here once one is posted.";
     $("prog").textContent="";$("bar").style.width="0";$("list").innerHTML="";return}
   const fid=idOverride||choose(list), fest=list.find(f=>f.id===fid);
   pk.hidden=list.length<2;

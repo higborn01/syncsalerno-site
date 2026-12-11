@@ -347,6 +347,112 @@ def show_dry(areas):
                 flags = "".join(k for k in ("new", "veg", "vegan") if i.get(k))
                 print(f"      - [{i['t']}] {i['n']} | {i['p']} | {flags}")
 
+# ---- Busch Gardens Tampa Bay: Christmas Town menu, read from the park's own holiday-dining page ----
+# Layout (Dec 2026): one card per cabin: <p>Cabin 1 – Savory Sleigh</p> [<p>location</p>] <p>Entrees</p>
+# <div><p>Item</p><p>description</p></div> or a bare <p>Item</p>; categories Entrees/Desserts/Alcohol/Beverages.
+BGT_URL = "https://buschgardens.com/tampa/events/christmas-town/holiday-dining/"
+CATS = {"entrees": "s", "entrées": "s", "entree": "s", "entrée": "s", "salads": "s", "sides": "s", "snacks": "s",
+        "savory": "s", "food": "s", "desserts": "w", "dessert": "w", "sweets": "w", "treats": "w",
+        "alcohol": "a", "cocktails": "a", "beer": "a", "wine": "a", "beverages": "d", "beverage": "d", "drinks": "d",
+        "merchandise": None}
+SKIP_ITEM = re.compile(r"^(coca[- ]cola products|dasani water|milk|bottled water|assorted (canned |draft )?beers?|draft beers?|assorted high noons?)$", re.I)
+
+class Tree(HTMLParser):
+    """Keeps block containers and the paragraphs directly inside each, in order."""
+    BOX = {"div", "section", "article", "li", "ul", "main"}
+    def __init__(self):
+        super().__init__(); self.root = {"kids": []}; self.stack = [self.root]; self.p = None; self.skip = 0; self.text = []
+    def handle_starttag(self, tag, a):
+        if tag in ("script", "style", "noscript"): self.skip += 1
+        elif tag in self.BOX:
+            n = {"kids": []}; self.stack[-1]["kids"].append(n); self.stack.append(n)
+        elif tag == "p": self.p = []
+        elif tag == "br" and self.p is not None: self.p.append(" ")
+    def handle_endtag(self, tag):
+        if tag in ("script", "style", "noscript"): self.skip = max(0, self.skip - 1)
+        elif tag in self.BOX and len(self.stack) > 1: self.stack.pop()
+        elif tag == "p" and self.p is not None:
+            t = re.sub(r"\s+", " ", html.unescape("".join(self.p))).strip()
+            if t: self.stack[-1]["kids"].append(t)
+            self.p = None
+    def handle_data(self, d):
+        if self.skip: return
+        self.text.append(d)
+        if self.p is not None: self.p.append(d)
+
+def bgt_cards(node, out):
+    kids = node["kids"]; ps = [k for k in kids if isinstance(k, str)]
+    if len(ps) >= 2 and ps[0].lower() not in CATS and any(k.lower() in CATS for k in ps[1:]):
+        booth = {"name": ps[0], "where": "", "items": []}; cat = "?"; started = False
+        for k in kids[kids.index(ps[0]) + 1:]:
+            if isinstance(k, str):
+                if k.lower() in CATS: cat = CATS[k.lower()]; started = True
+                elif not started: booth["where"] = (booth["where"] + " " + k).strip()
+                elif cat and not SKIP_ITEM.match(k): booth["items"].append({"n": k, "p": "", "desc": "", "_t": cat})
+            elif started and cat:
+                sub = [x for x in k["kids"] if isinstance(x, str)]
+                if sub and not SKIP_ITEM.match(sub[0]):
+                    booth["items"].append({"n": sub[0], "p": "", "desc": " ".join(sub[1:]), "_t": cat})
+        if booth["items"]: out.append(booth)
+        return
+    for k in kids:
+        if isinstance(k, dict): bgt_cards(k, out)
+
+def parse_bgt(page):
+    t = Tree(); t.feed(page); booths = []; bgt_cards(t.root, booths)
+    for b in booths:  # "Cabin 1 – Savory Sleigh" -> name "Savory Sleigh", where "Cabin 1"
+        m = re.match(r"(cabin\s*\d+)\s*[–—-]\s*(.+)", b["name"], re.I)
+        if m: b["name"], b["where"] = m.group(2).strip(), (m.group(1).title() + (" · " + b["where"] if b["where"] else ""))
+        pm = re.match(r"(.+?)\s*\((.+)\)$", b["name"])
+        if pm and not m: b["name"], b["where"] = pm.group(1), (pm.group(2) + (" · " + b["where"] if b["where"] else ""))
+    areas = finish([{"area": "Christmas Town", "booths": booths}], blank_price="")
+    for a in areas:
+        for b in a["booths"]:
+            for it in b["items"]:
+                c = it.pop("_t", "?")
+                if c == "d" and ALC.search(it["n"] + " " + it.get("d", "")) and not re.search(r"mocktail|non-?alcoholic", it["n"], re.I): c = "a"
+                if c in ("s", "w", "a", "d"): it["t"] = c
+    text = " ".join(t.text)
+    m = re.search(r"Christmas Town\s*Select Nights;?\s*([A-Z][a-z]+)\.?\s*(\d{1,2})\w*\s*[-–]\s*([A-Z][a-z]+)\.?\s*(\d{1,2})\w*,?\s*(20\d\d)", text)
+    start = end = None
+    if m:
+        e = dt.date(int(m.group(5)), MON[m.group(3)[:3].lower()], int(m.group(4)))
+        sd = dt.date(e.year, MON[m.group(1)[:3].lower()], int(m.group(2)))
+        if sd > e: sd = sd.replace(year=e.year - 1)
+        start, end = sd.isoformat(), e.isoformat()
+    return areas, start, end
+
+def update_bgt(today, dry, only, by_id, changed, problems):
+    try:
+        req = urllib.request.Request(BGT_URL, headers={"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36", "Accept": "text/html"})
+        with urllib.request.urlopen(req, timeout=40) as r: page = r.read().decode("utf-8", "replace")
+    except Exception as e:
+        print(f"busch gardens: could not read page: {e}"); return
+    areas, start, end = parse_bgt(page)
+    ni = sum(len(b["items"]) for a in areas for b in a["booths"]); nb = sum(len(a["booths"]) for a in areas)
+    print(f"busch gardens christmas town: {nb} stands, {ni} items, dates {start} to {end}")
+    if not start: print("busch gardens: no Christmas Town dates on the page (season over or not posted yet), left alone"); return
+    key = f"{start[:4]}-bgt-christmas-town"
+    if only and only != key: return
+    if dry: show_dry(areas); return
+    if ni < 10: problems.append(f"{key}: only {ni} items read, not saved"); return
+    if end < today.isoformat(): print(f"{key}: already over, not added"); return
+    path = os.path.join(OUT, key + ".json")
+    import hashlib; digest = hashlib.sha1(json.dumps(areas, sort_keys=True).encode()).hexdigest()[:12]
+    old = json.load(open(path)) if os.path.exists(path) else None
+    if old and (old.get("locked") or old.get("sourceModified") == digest):
+        print(f"{key}: no change"); return
+    data = {"id": key, "park": "bgt", "kind": "seasonal", "name": "Christmas Town", "title": "Busch Gardens Christmas Town Eats",
+            "year": int(start[:4]), "start": start, "end": end, "emoji": "🎄", "key": f"disneyEats{key}",
+            "source": "Busch Gardens' own Christmas Town holiday dining page, read by script", "sourceLink": BGT_URL,
+            "sourceModified": digest, "noPrices": 1,
+            "vegNote": "Vegetarian = no meat or fish words in the menu text (a program's guess, not the park's label).",
+            "areas": areas}
+    with open(path, "w") as f: json.dump(data, f, ensure_ascii=False, indent=0)
+    by_id[key] = {"id": key, "park": "bgt", "name": "Christmas Town", "year": int(start[:4]), "start": start, "end": end,
+                  "emoji": "🎄", "file": key + ".json"}
+    changed.append(key)
+
 def clean_where(w):
     return re.split(r"\n|\(available", w, flags=re.I)[0].strip(" :")
 
@@ -420,6 +526,7 @@ def main():
             by_id[key] = {"id": key, "park": "epcot", "name": name, "year": year, "start": start, "end": end, "emoji": emoji, "file": key + ".json"}
             changed.append(key)
     update_guides(today, dry, only, by_id, changed, problems)
+    update_bgt(today, dry, only, by_id, changed, problems)
     if not dry:
         index["festivals"] = sorted(by_id.values(), key=lambda f: f["start"])
         index["checked"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
