@@ -1,0 +1,747 @@
+{
+"id": "2026-bgt-christmas-town",
+"park": "bgt",
+"kind": "seasonal",
+"name": "Christmas Town",
+"title": "Busch Gardens Christmas Town Eats",
+"year": 2026,
+"start": "2026-11-13",
+"end": "2027-01-04",
+"emoji": "🎄",
+"key": "disneyEats2026-bgt-christmas-town",
+"source": "Busch Gardens' own Christmas Town holiday dining page, read by script",
+"sourceLink": "https://buschgardens.com/tampa/events/christmas-town/holiday-dining/",
+"sourceModified": "871b74f69fdb",
+"noPrices": 1,
+"vegNote": "Vegetarian = no meat or fish words in the menu text (a program's guess, not the park's label).",
+"areas": [
+{
+"area": "Christmas Town",
+"booths": [
+{
+"name": "Savory Sleigh",
+"where": "Cabin 1",
+"items": [
+{
+"n": "Braised Short Rib",
+"p": "",
+"t": "s",
+"d": "Tender braised short rib served over creamy whipped potatoes and finished with rich short rib jus."
+},
+{
+"n": "Roasted Pumpkin Bisque",
+"p": "",
+"t": "s",
+"veg": 1,
+"d": "Velvety pumpkin purée seasoned with garlic, onions, brown sugar, cinnamon, and nutmeg, finished with toasted pumpkin pepitas and a dollop of crème fraîche."
+},
+{
+"n": "Eggnog Bread Pudding",
+"p": "",
+"t": "w",
+"veg": 1,
+"d": "Warm, indulgent bread pudding soaked in rich, creamy eggnog and baked to golden perfection."
+},
+{
+"n": "Decoy - Red Blend",
+"p": "",
+"t": "a",
+"veg": 1,
+"d": "A smooth, medium-bodied red blend featuring rich notes of dark berries, plum, and subtle oak."
+}
+]
+},
+{
+"name": "The Yule Hearth",
+"where": "Cabin 2",
+"items": [
+{
+"n": "Pastrami on Rye",
+"p": "",
+"t": "s",
+"d": "Shaved pastrami, Swiss cheese, and crisp coleslaw with house made dressing, layered on fresh rye bread, served with a side of chips."
+},
+{
+"n": "Monte Cristo Bites",
+"p": "",
+"t": "s",
+"d": "Golden-fried mini sandwiches layered with ham, turkey, and Swiss cheese, dusted with powdered sugar and served with raspberry glaze for dipping."
+},
+{
+"n": "Holiday Yule Log",
+"p": "",
+"t": "w",
+"veg": 1,
+"d": "Light, delicate vanilla sponge cake rolled with a luscious, whipped cream filling."
+},
+{
+"n": "Souvenir Mug with Hot Chocolate",
+"p": "",
+"t": "d",
+"veg": 1,
+"d": "Milk based Hot chocolate served in a souvenir cup with whipped cream and chocolate shavings."
+},
+{
+"n": "Hot Cocoa",
+"p": "",
+"t": "d",
+"veg": 1,
+"d": "Milk based Hot Chocolate served with whipped cream and chocolate shavings."
+},
+{
+"n": "Make it Jolly",
+"p": "",
+"t": "a",
+"veg": 1,
+"d": "Add a Bailey's Floater and crushed peppermint."
+}
+]
+},
+{
+"name": "The Holiday Spice",
+"where": "Cabin 3",
+"items": [
+{
+"n": "Beef Wellington",
+"p": "",
+"t": "s",
+"d": "Tender beef encased in flaky puff pastry, served with a rich mushroom and red wine demi-glace."
+},
+{
+"n": "Mushroom Risotto",
+"p": "",
+"t": "s",
+"veg": 1,
+"d": "Creamy, slow-cooked risotto with savory crimini mushrooms, finished with freshly grated Parmesan cheese, spinach and sundried tomatoes."
+},
+{
+"n": "Chocolate Mousse Cup",
+"p": "",
+"t": "w",
+"veg": 1,
+"d": "Layers of decadent dark and creamy milk chocolate mousse, finished with a cloud of whipped cream."
+},
+{
+"n": "Spiked Eggnog",
+"p": "",
+"t": "a",
+"veg": 1,
+"d": "Creamy eggnog blended with spiced rum and warming cinnamon and nutmeg, garnished with a cinnamon stick."
+},
+{
+"n": "Freak Show – Petite Petit Sirah",
+"p": "",
+"t": "a",
+"veg": 1,
+"d": "Bold and full-bodied, with rich notes of dark berries, blackberry, and subtle spice."
+}
+]
+},
+{
+"name": "Merry In The Wild",
+"where": "Cabin 4",
+"items": [
+{
+"n": "Grouper Bites",
+"p": "",
+"t": "s",
+"d": "Golden-fried grouper bites served with a smoky, creamy chipotle aioli for dipping."
+},
+{
+"n": "Shrimp Cocktail",
+"p": "",
+"t": "s",
+"d": "Succulent jumbo prawns served chilled with zesty house-made cocktail sauce."
+},
+{
+"n": "Creme Brulee",
+"p": "",
+"t": "w",
+"veg": 1,
+"d": "Silky vanilla custard topped with a delicate, caramelized sugar crust and finished with a dollop of whipped cream."
+},
+{
+"n": "Souvenir Mug with Hot Chocolate",
+"p": "",
+"t": "d",
+"veg": 1,
+"d": "Milk based Hot chocolate served in a souvenir cup with whipped cream and chocolate shavings"
+},
+{
+"n": "Hot Cocoa",
+"p": "",
+"t": "d",
+"veg": 1,
+"d": "Milk based Hot Chocolate served with whipped cream and chocolate shavings."
+},
+{
+"n": "Make it Jolly",
+"p": "",
+"t": "a",
+"veg": 1,
+"d": "Add a Bailey's Floater and crushed peppermint."
+},
+{
+"n": "Christmas Punch",
+"p": "",
+"t": "a",
+"veg": 1,
+"d": "Crisp gin and refreshing apple juice topped with sparkling prosecco, garnished with a fresh apple slice."
+},
+{
+"n": "J Lohr Chardonnay",
+"p": "",
+"t": "a",
+"veg": 1,
+"d": "Rich and well-balanced, with notes of ripe pear, citrus, and subtle oak."
+}
+]
+},
+{
+"name": "Holiday Cravings",
+"where": "Cabin 5",
+"items": [
+{
+"n": "Turkey Dinner",
+"p": "",
+"t": "s",
+"d": "Tender roasted turkey served with classic dressing and savory giblet gravy, finished with a crispy fried basil leaf."
+},
+{
+"n": "Brussel Sprouts",
+"p": "",
+"t": "s",
+"d": "Roasted Brussels sprouts tossed with caramelized bacon and finished with a rich balsamic demi-glace."
+},
+{
+"n": "Sweet Potato Cheesecake",
+"p": "",
+"t": "w",
+"veg": 1,
+"d": "Creamy sweet potato cheesecake topped with fluffy whipped cream and finished with a drizzle of rich maple syrup."
+},
+{
+"n": "Harken Chardonnay",
+"p": "",
+"t": "a",
+"veg": 1,
+"d": "Rich and buttery, with notes of crème brûlée, ripe pear, toasted oak, and a smooth finish."
+},
+{
+"n": "Jolly Elf",
+"p": "",
+"t": "a",
+"veg": 1,
+"d": "Vodka, Melon Liqueur with a Craft Standard Margarita Keg base"
+}
+]
+},
+{
+"name": "Caroler’s Table",
+"where": "Cabin 6",
+"items": [
+{
+"n": "Smoked Pork Tenderloin",
+"p": "",
+"t": "s",
+"d": "Tender smoked pork tenderloin served over creamy polenta and finished with a rich mushroom Marsala wine sauce."
+},
+{
+"n": "Butternut Squash Gnocchi",
+"p": "",
+"t": "s",
+"veg": 1,
+"d": "Pan seared gnocchi tossed in a velvety butternut squash sauce, finished with a black raisin gastrique for a touch of sweet-tart flavor."
+},
+{
+"n": "Pumpkin Cheesecake",
+"p": "",
+"t": "w",
+"veg": 1,
+"d": "Creamy pumpkin cheesecake delicately dusted with cinnamon and topped with a dollop of fluffy whipped cream."
+},
+{
+"n": "Hot Cocoa",
+"p": "",
+"t": "d",
+"veg": 1,
+"d": "Creamy hot cocoa made with milk"
+},
+{
+"n": "Souvenir Hot Cocoa Mug",
+"p": "",
+"t": "d",
+"veg": 1,
+"d": "Hot cocoa served in a holiday souvenir cup with whipped cream"
+},
+{
+"n": "Mistletoe Margarita",
+"p": "",
+"t": "a",
+"veg": 1,
+"d": "Tequila and sweet pomegranate syrup blended with a classic margarita mix for a vibrant, refreshing cocktail."
+},
+{
+"n": "Make It Jolly",
+"p": "",
+"t": "a",
+"veg": 1,
+"d": "Add peppermint schnapps, Baileys Irish Cream or Kahlua to make any drink Jolly! For 21+ only."
+}
+]
+},
+{
+"name": "Clove and Carving",
+"where": "Cabin 7",
+"items": [
+{
+"n": "Lamb Chops",
+"p": "",
+"t": "s",
+"d": "Herb crusted rack of lamb served over roasted potatoes and finished with a silky Cabernet demi-glace."
+},
+{
+"n": "Salmon Piccata",
+"p": "",
+"t": "s",
+"d": "Pan-seared salmon served over tender asparagus spears and finished with a bright, buttery artichoke piccata sauce."
+},
+{
+"n": "Gingerbread Tiramisu",
+"p": "",
+"t": "w",
+"veg": 1,
+"d": "Delicate ladyfingers soaked in spiced gingerbread cream and finished with a dusting of warm cinnamon."
+},
+{
+"n": "Gingerbread Mule",
+"p": "",
+"t": "a",
+"veg": 1,
+"d": "Vodka blended with warm gingerbread syrup and finished with a crisp, refreshing mule mixer."
+}
+]
+},
+{
+"name": "Cookies and Cocoa",
+"where": "Cabin 8",
+"items": [
+{
+"n": "Cookie Decorating",
+"p": "",
+"t": "w",
+"veg": 1,
+"d": "Choice of cookies served with buttercream icing and sprinkles for decorating."
+},
+{
+"n": "Holiday Cookies",
+"p": "",
+"t": "w",
+"veg": 1,
+"d": "Guests may choose two cookies, subject to availability."
+},
+{
+"n": "Assorted Deep-Dish Cookies",
+"p": "",
+"t": "w",
+"veg": 1,
+"d": "Assorted deep-dish cookies baked to perfection, featuring golden edges and a warm, soft, gooey center."
+},
+{
+"n": "Souvenir Mug with Hot Chocolate",
+"p": "",
+"t": "d",
+"veg": 1,
+"d": "Milk based Hot chocolate served in a souvenir cup with whipped cream and chocolate shavings."
+},
+{
+"n": "Hot Cocoa",
+"p": "",
+"t": "d",
+"veg": 1,
+"d": "Milk based Hot Chocolate served with whipped cream and chocolate shavings."
+}
+]
+},
+{
+"name": "Mistletoe Mallard",
+"where": "Cabin 9",
+"items": [
+{
+"n": "Chicken N Dumplings",
+"p": "",
+"t": "s",
+"d": "Smoked and shredded chicken simmered in a rich, creamy broth and served over a warm, fluffy biscuit."
+},
+{
+"n": "Yule Tide Duck",
+"p": "",
+"t": "s",
+"d": "Tender shredded duck served over fragrant jasmine rice and finished with a sweet-tart cranberry-orange coulis."
+},
+{
+"n": "Orange Cranberry Tres Leches",
+"p": "",
+"t": "w",
+"veg": 1,
+"d": "Light, airy orange sponge cake soaked in a velvety cranberry crème anglaise for a delicate balance of citrus and tart berry flavor."
+},
+{
+"n": "Chocolate Mint Mojito",
+"p": "",
+"t": "a",
+"veg": 1,
+"d": "Chocolate vodka cocktail blended with rich chocolate syrup and a refreshing mojito mix, topped with whipped cream and chocolate shaving."
+},
+{
+"n": "Cranberry Whiskey Mule",
+"p": "",
+"t": "a",
+"veg": 1,
+"d": "Smooth whiskey blended with tart cranberry syrup and topped with a crisp, refreshing mule mixer."
+},
+{
+"n": "Spiced Apple Paloma",
+"p": "",
+"t": "a",
+"veg": 1,
+"d": "Tequila, Monin Apple Syrup, spiced brown sugar syrup, and Craft Standard Paloma Keg"
+}
+]
+},
+{
+"name": "Christmas Tavern",
+"where": "Cabin 10",
+"items": [
+{
+"n": "Prime Rib",
+"p": "",
+"t": "s",
+"d": "Slow-roasted prime rib served with creamy mashed potatoes and finished with a rich horseradish demi-glace."
+},
+{
+"n": "Beer Cheese Soup",
+"p": "",
+"t": "s",
+"veg": 1,
+"d": "Rich, creamy beer cheese soup topped with crispy onions and finished with a bold stout glaze."
+},
+{
+"n": "Black Forest Cake",
+"p": "",
+"t": "w",
+"veg": 1,
+"d": "Rich, moist chocolate cake layered with sweet cherries and light whipped cream."
+},
+{
+"n": "Souvenir Mug with Hot Chocolate",
+"p": "",
+"t": "d",
+"veg": 1,
+"d": "Milk based Hot chocolate served in a souvenir cup with whipped cream and chocolate shavings."
+},
+{
+"n": "Hot Cocoa",
+"p": "",
+"t": "d",
+"veg": 1,
+"d": "Milk based Hot Chocolate served with whipped cream and chocolate shavings."
+},
+{
+"n": "Make It Jolly",
+"p": "",
+"t": "a",
+"veg": 1,
+"d": "Add a Bailey's Floater and crushed peppermint."
+},
+{
+"n": "Citrus Frost Lemonade",
+"p": "",
+"t": "a",
+"veg": 1,
+"d": "Smooth vodka blended with sweet blue raspberry syrup and finished with refreshing pink lemonade for a bright, fruity cocktail."
+},
+{
+"n": "Beringer, Knights Valley Cabernet",
+"p": "",
+"t": "a",
+"veg": 1,
+"d": "Rich and full-bodied, with notes of blackberry, dark cherry, cocoa, and subtle spice."
+}
+]
+},
+{
+"name": "Winterland Warf",
+"where": "Cabin 11",
+"items": [
+{
+"n": "Chimichurri Scallops",
+"p": "",
+"t": "s",
+"d": "Golden-seared diver scallops served over a velvety sweet corn purée and finished with a vibrant chimichurri glaze."
+},
+{
+"n": "Green Curry Mussel",
+"p": "",
+"t": "s",
+"d": "Tender green mussels, creamy potatoes, and corn on the cob simmered in a fragrant, flavorful green curry sauce."
+},
+{
+"n": "Souvenir Mug with Hot Chocolate",
+"p": "",
+"t": "d",
+"veg": 1,
+"d": "Milk based Hot chocolate served in a souvenir cup with whipped cream and chocolate shavings."
+},
+{
+"n": "Hot Cocoa",
+"p": "",
+"t": "d",
+"veg": 1,
+"d": "Milk based Hot Chocolate served with whipped cream and chocolate shavings."
+},
+{
+"n": "Make It Jolly",
+"p": "",
+"t": "a",
+"veg": 1,
+"d": "Add a Bailey's Floater and crushed peppermint."
+},
+{
+"n": "Fireside Mojito",
+"p": "",
+"t": "a",
+"veg": 1,
+"d": "Smooth rum blended with warm cinnamon syrup and finished with a crisp, refreshing mojito mixer."
+},
+{
+"n": "Candy Cane Lane",
+"p": "",
+"t": "a",
+"veg": 1,
+"d": "Smooth vodka blended with sweet grenadine and cool peppermint, finished with a crisp, refreshing mojito mixer."
+},
+{
+"n": "Mahua Sauvignon Blanc",
+"p": "",
+"t": "a",
+"veg": 1,
+"d": "Crisp and refreshing, with vibrant notes of citrus, tropical fruit, and a bright, zesty finish."
+}
+]
+},
+{
+"name": "Frosted Delights",
+"where": "Cabin 12",
+"items": [
+{
+"n": "Christmas Tart",
+"p": "",
+"t": "w",
+"veg": 1,
+"d": "Chocolate mousse tart topped with whipped cream and finished with a raspberry drizzle."
+},
+{
+"n": "Peppermint Bark Fudge",
+"p": "",
+"t": "w",
+"veg": 1,
+"d": "Creamy white chocolate fudge infused with peppermint and topped with crushed candy canes."
+},
+{
+"n": "Apple Pie",
+"p": "",
+"t": "w",
+"veg": 1,
+"d": "Warm Apple Pie topped with whipped cream and a caramel drizzle."
+},
+{
+"n": "Stuffed Churros",
+"p": "",
+"t": "w",
+"veg": 1,
+"d": "Warm churros filled with rich dulce de leche."
+},
+{
+"n": "Frozen Hot Chocolate",
+"p": "",
+"t": "d",
+"veg": 1,
+"d": "Frozen milk-based hot chocolate topped with whipped cream and chocolate shavings."
+},
+{
+"n": "Souvenir Mug with Hot Chocolate",
+"p": "",
+"t": "d",
+"veg": 1,
+"d": "Milk based Hot chocolate served in a souvenir cup with whipped cream and chocolate shavings."
+},
+{
+"n": "Hot Cocoa",
+"p": "",
+"t": "d",
+"veg": 1,
+"d": "Milk based Hot Chocolate served with whipped cream and chocolate shavings."
+},
+{
+"n": "Make it Jolly",
+"p": "",
+"t": "a",
+"veg": 1,
+"d": "Add a Bailey's Floater and Crushed Peppermint."
+}
+]
+},
+{
+"name": "Elfin’ Around",
+"where": "Cabin 13 · Stanleyville Train Station",
+"items": [
+{
+"n": "Assorted Deep-Dish Cookies",
+"p": "",
+"t": "w",
+"veg": 1,
+"d": "Assorted deep-dish cookies baked to perfection, featuring golden edges and a warm, soft, gooey center."
+},
+{
+"n": "Souvenir Hot Cocoa Mug",
+"p": "",
+"t": "d",
+"veg": 1,
+"d": "Milk based Hot chocolate served in a souvenir cup with whipped cream and chocolate shavings."
+},
+{
+"n": "Hot Cocoa",
+"p": "",
+"t": "d",
+"veg": 1,
+"d": "Milk based Hot Chocolate served with whipped cream and chocolate shavings."
+},
+{
+"n": "Make it Jolly",
+"p": "",
+"t": "a",
+"veg": 1,
+"d": "Add a Bailey's Floater and Crushed Peppermint"
+}
+]
+},
+{
+"name": "Kenya Kanteen",
+"where": "Cabin 14",
+"items": [
+{
+"n": "Assorted Deep-Dish Cookies",
+"p": "",
+"t": "w",
+"veg": 1,
+"d": "Assorted deep-dish cookies baked to perfection, featuring golden edges and a warm, soft, gooey center."
+},
+{
+"n": "Hot Cocoa",
+"p": "",
+"t": "d",
+"veg": 1,
+"d": "Milk based Hot Chocolate served with whipped cream and chocolate shavings."
+},
+{
+"n": "Souvenir Hot Cocoa Mug",
+"p": "",
+"t": "d",
+"veg": 1,
+"d": "Milk based Hot chocolate served in a souvenir cup with whipped cream and chocolate shavings."
+}
+]
+},
+{
+"name": "Twinkle Tree Cafe",
+"where": "",
+"items": [
+{
+"n": "Mistletoe Margarita Cocktail",
+"p": "",
+"t": "a",
+"veg": 1,
+"d": "Blanco tequila and fresh lime juice blended with cranberry cocktail and topped with Sprite Winter Spiced Cranberry for a crisp, festive finish."
+},
+{
+"n": "Winter Mint Mojito Cocktail",
+"p": "",
+"t": "a",
+"veg": 1,
+"d": "Smooth silver rum muddled with cool peppermint and fresh lime juice, topped with Sprite Winter Cranberry for a crisp, festive finish."
+},
+{
+"n": "Holiday Party Punch Mocktail",
+"p": "",
+"t": "d",
+"veg": 1,
+"d": "Refreshing lemonade blended with tart cranberry and fresh lime juice, finished with a touch of warm cinnamon syrup for a festive seasonal twist."
+},
+{
+"n": "Merry Mint Swirl Mocktail",
+"p": "",
+"t": "d",
+"veg": 1,
+"d": "Lemonade, cranberry juice, coconut milk, Monin peppermint."
+}
+]
+},
+{
+"name": "Polar Pavilion",
+"where": "Gwazi Field Bar - Open Select Dates",
+"items": [
+{
+"n": "Assorted Deep-Dish Cookies",
+"p": "",
+"t": "w",
+"veg": 1,
+"d": "Assorted deep-dish cookies baked to perfection, featuring golden edges and a warm, soft, gooey center."
+},
+{
+"n": "Souvenir Hot Cocoa Mug",
+"p": "",
+"t": "d",
+"veg": 1,
+"d": "Milk based Hot chocolate served in a souvenir cup with whipped cream and chocolate shavings."
+},
+{
+"n": "Hot Cocoa",
+"p": "",
+"t": "d",
+"veg": 1,
+"d": "Milk based Hot Chocolate served with whipped cream and chocolate shavings."
+},
+{
+"n": "Make It Jolly",
+"p": "",
+"t": "a",
+"veg": 1,
+"d": "Add a Bailey's Floater and crushed peppermint."
+}
+]
+},
+{
+"name": "Village Snacks",
+"where": "",
+"items": [
+{
+"n": "Souvenir Hot Cocoa Mug",
+"p": "",
+"t": "d",
+"veg": 1,
+"d": "Milk-based hot chocolate served in a souvenir cup with whipped cream and chocolate shavings. Hot Cocoa."
+},
+{
+"n": "Hot Cocoa",
+"p": "",
+"t": "d",
+"veg": 1,
+"d": "Milk-based hot chocolate served with whipped cream and chocolate shavings."
+}
+]
+}
+]
+}
+]
+}

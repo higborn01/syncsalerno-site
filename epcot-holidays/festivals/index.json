@@ -31,6 +31,16 @@
    "file": "2026-hs-holiday.json"
   },
   {
+   "id": "2026-bgt-christmas-town",
+   "park": "bgt",
+   "name": "Christmas Town",
+   "year": 2026,
+   "start": "2026-11-13",
+   "end": "2027-01-04",
+   "emoji": "🎄",
+   "file": "2026-bgt-christmas-town.json"
+  },
+  {
    "id": "2026-holidays",
    "name": "Festival of the Holidays",
    "year": 2026,
@@ -40,5 +50,5 @@
    "file": "2026-holidays.json"
   }
  ],
- "checked": "2026-12-10"
+ "checked": "2026-12-11"
 }
